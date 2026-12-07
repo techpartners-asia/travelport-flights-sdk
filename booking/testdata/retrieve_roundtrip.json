@@ -1,0 +1,990 @@
+{
+    "ReservationResponse": {
+        "@type": "ReservationResponse",
+        "Reservation": {
+            "@type": "Reservation",
+            "Identifier": {
+                "authority": "Travelport",
+                "value": "84b8eca7-1eb5-4ccf-a6cd-62c049fd95ae"
+            },
+            "Offer": [
+                {
+                    "@type": "Offer",
+                    "id": "offer_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "45107cd0-a5c8-43c4-a521-33de32d827b8"
+                    },
+                    "ContentSource": "GDS",
+                    "Product": [
+                        {
+                            "@type": "ProductAir",
+                            "id": "product_1",
+                            "Identifier": {
+                                "authority": "Travelport",
+                                "value": "e6c4bd3c-5579-4765-b4f8-729d57d1dae9"
+                            },
+                            "FlightSegment": [
+                                {
+                                    "@type": "FlightSegment",
+                                    "id": "FlightSegment_01",
+                                    "sequence": 1,
+                                    "connectionDuration": "PT2H25M",
+                                    "boundFlightsInd": true,
+                                    "Flight": {
+                                        "@type": "Flight",
+                                        "duration": "PT1H50M",
+                                        "carrier": "QF",
+                                        "number": "1551",
+                                        "operatingCarrierName": "QANTASLINK - NATIONAL JET SYSTEMS",
+                                        "equipment": "223",
+                                        "id": "Flight_01",
+                                        "Identifier": {
+                                            "authority": "Travelport",
+                                            "value": "9fd92215-114d-4086-8235-b49f5043a242"
+                                        },
+                                        "Departure": {
+                                            "@type": "Departure",
+                                            "location": "SYD",
+                                            "date": "2026-01-03",
+                                            "time": "10:00:00"
+                                        },
+                                        "Arrival": {
+                                            "@type": "Arrival",
+                                            "location": "LST",
+                                            "date": "2026-01-03",
+                                            "time": "11:50:00"
+                                        }
+                                    }
+                                },
+                                {
+                                    "@type": "FlightSegment",
+                                    "id": "FlightSegment_02",
+                                    "sequence": 2,
+                                    "Flight": {
+                                        "@type": "Flight",
+                                        "duration": "PT1H20M",
+                                        "carrier": "QF",
+                                        "number": "2092",
+                                        "operatingCarrierName": "SUNSTATE ON BEHALF OF EASTERN",
+                                        "equipment": "DH4",
+                                        "id": "Flight_02",
+                                        "Identifier": {
+                                            "authority": "Travelport",
+                                            "value": "3c2a7266-a0cf-48bd-bc1c-3ea4f7958bf3"
+                                        },
+                                        "Departure": {
+                                            "@type": "Departure",
+                                            "location": "LST",
+                                            "date": "2026-01-03",
+                                            "time": "14:15:00"
+                                        },
+                                        "Arrival": {
+                                            "@type": "Arrival",
+                                            "location": "MEL",
+                                            "date": "2026-01-03",
+                                            "time": "15:35:00"
+                                        }
+                                    }
+                                }
+                            ],
+                            "PassengerFlight": [
+                                {
+                                    "@type": "PassengerFlight",
+                                    "passengerQuantity": 2,
+                                    "passengerTypeCode": "ADT",
+                                    "FlightProduct": [
+                                        {
+                                            "@type": "FlightProduct",
+                                            "segmentSequence": [
+                                                1
+                                            ],
+                                            "classOfService": "O",
+                                            "cabin": "Economy",
+                                            "fareBasisCode": "ODQW",
+                                            "fareType": "PublicFare",
+                                            "Brand": {
+                                                "@type": "Brand",
+                                                "name": "RED EDEAL",
+                                                "tier": 1,
+                                                "id": "000000000001958635"
+                                            }
+                                        },
+                                        {
+                                            "@type": "FlightProduct",
+                                            "segmentSequence": [
+                                                2
+                                            ],
+                                            "classOfService": "K",
+                                            "cabin": "Economy",
+                                            "fareBasisCode": "KFQW",
+                                            "fareType": "PublicFare",
+                                            "Brand": {
+                                                "@type": "Brand",
+                                                "name": "ECONOMY FLEX",
+                                                "tier": 2,
+                                                "id": "000000000001958634"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "@type": "ProductAir",
+                            "id": "product_2",
+                            "Identifier": {
+                                "authority": "Travelport",
+                                "value": "fd642bba-542f-4d15-bf9a-cddf7c10433c"
+                            },
+                            "FlightSegment": [
+                                {
+                                    "@type": "FlightSegment",
+                                    "id": "FlightSegment_03",
+                                    "sequence": 3,
+                                    "Flight": {
+                                        "@type": "Flight",
+                                        "duration": "PT1H25M",
+                                        "carrier": "QF",
+                                        "number": "422",
+                                        "equipment": "32Q",
+                                        "id": "Flight_03",
+                                        "Identifier": {
+                                            "authority": "Travelport",
+                                            "value": "1815aa8a-ba5b-458b-a9cb-5bc235201be0"
+                                        },
+                                        "Departure": {
+                                            "@type": "Departure",
+                                            "location": "MEL",
+                                            "date": "2026-01-10",
+                                            "time": "09:00:00"
+                                        },
+                                        "Arrival": {
+                                            "@type": "Arrival",
+                                            "location": "SYD",
+                                            "date": "2026-01-10",
+                                            "time": "10:25:00"
+                                        }
+                                    }
+                                }
+                            ],
+                            "PassengerFlight": [
+                                {
+                                    "@type": "PassengerFlight",
+                                    "passengerQuantity": 2,
+                                    "passengerTypeCode": "ADT",
+                                    "FlightProduct": [
+                                        {
+                                            "@type": "FlightProduct",
+                                            "segmentSequence": [
+                                                3
+                                            ],
+                                            "classOfService": "E",
+                                            "cabin": "Economy",
+                                            "fareBasisCode": "ESQ7W",
+                                            "fareType": "PublicFare",
+                                            "Brand": {
+                                                "@type": "Brand",
+                                                "name": "RED EDEAL",
+                                                "tier": 1,
+                                                "id": "000000000001958635"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "Price": {
+                        "@type": "PriceDetail",
+                        "id": "PriceDetail_1",
+                        "CurrencyCode": {
+                            "value": "AUD"
+                        },
+                        "Base": 1492.08,
+                        "TotalTaxes": 388.3,
+                        "TotalFees": 0,
+                        "TotalPrice": 1880.38,
+                        "PriceBreakdown": [
+                            {
+                                "@type": "PriceBreakdownAir",
+                                "quantity": 2,
+                                "requestedPassengerType": "ADT",
+                                "Amount": {
+                                    "@type": "Amount",
+                                    "CurrencyCode": {
+                                        "decimalPlace": 2,
+                                        "value": "AUD"
+                                    },
+                                    "Base": 746.04,
+                                    "Taxes": {
+                                        "@type": "TaxesDetail",
+                                        "TotalTaxes": 194.15,
+                                        "Tax": [
+                                            {
+                                                "currencyCode": "AUD",
+                                                "taxCode": "QR",
+                                                "value": 47.08
+                                            },
+                                            {
+                                                "currencyCode": "AUD",
+                                                "taxCode": "UO",
+                                                "value": 85.47
+                                            },
+                                            {
+                                                "currencyCode": "AUD",
+                                                "taxCode": "WG",
+                                                "value": 27.1
+                                            },
+                                            {
+                                                "currencyCode": "AUD",
+                                                "taxCode": "YR",
+                                                "value": 34.5
+                                            }
+                                        ]
+                                    },
+                                    "Total": 940.19
+                                },
+                                "TravelerRefs": [
+                                    "travelerRefId_1",
+                                    "travelerRefId_2"
+                                ],
+                                "FareCalculation": "SYD QF LST 127.62ODQW QF MEL 488.49KFQW QF SYD 129.93ESQ7W AUD746.04END"
+                            }
+                        ]
+                    },
+                    "TermsAndConditionsFull": [
+                        {
+                            "@type": "TermsAndConditionsFullAir",
+                            "Identifier": {
+                                "authority": "Travelport",
+                                "value": "ab426343-1f36-4cae-a91e-040975488330"
+                            },
+                            "ExpiryDate": "2025-12-04T23:59:00Z",
+                            "BaggageAllowance": [
+                                {
+                                    "@type": "BaggageAllowanceDetail",
+                                    "passengerTypeCodes": [
+                                        "ADT"
+                                    ],
+                                    "SegmentSequenceList": [
+                                        1
+                                    ],
+                                    "Text": [
+                                        "1PC"
+                                    ]
+                                },
+                                {
+                                    "@type": "BaggageAllowanceDetail",
+                                    "passengerTypeCodes": [
+                                        "ADT"
+                                    ],
+                                    "SegmentSequenceList": [
+                                        2
+                                    ],
+                                    "Text": [
+                                        "1PC"
+                                    ]
+                                },
+                                {
+                                    "@type": "BaggageAllowanceDetail",
+                                    "passengerTypeCodes": [
+                                        "ADT"
+                                    ],
+                                    "SegmentSequenceList": [
+                                        3
+                                    ],
+                                    "Text": [
+                                        "1PC"
+                                    ]
+                                }
+                            ],
+                            "ValidatingAirline": [
+                                {
+                                    "@type": "ValidatingAirline",
+                                    "ValidatingAirline": "QF"
+                                }
+                            ],
+                            "TicketingAgency": [
+                                {
+                                    "@type": "TicketingAgency",
+                                    "Code": "PCC"
+                                }
+                            ],
+                            "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+                            "PricingAgency": [
+                                {
+                                    "@type": "PricingAgency",
+                                    "Code": "PCC"
+                                }
+                            ],
+                            "FareGuaranteePolicy": [
+                                {
+                                    "@type": "FareGuaranteePolicy",
+                                    "passengerTypeCodes": [
+                                        "ADT"
+                                    ],
+                                    "Code": {
+                                        "value": "G"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "@type": "TermsAndConditionsFullAir",
+                            "Restriction": [
+                                {
+                                    "value": "NON-REF/NON-END"
+                                },
+                                {
+                                    "value": "SPECIAL FARE CONDITIONS"
+                                },
+                                {
+                                    "value": "VALID ON QF SERVICES ONLY"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "Traveler": [
+                {
+                    "@type": "Traveler",
+                    "birthDate": "1986-11-11",
+                    "gender": "Male",
+                    "passengerTypeCode": "ADT",
+                    "id": "travelerRefId_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "988957b8-4261-4732-9e45-e48d195d1016"
+                    },
+                    "PersonName": {
+                        "@type": "PersonName",
+                        "Given": "TESTFIRST",
+                        "Surname": "TESTLAST"
+                    },
+                    "Telephone": [
+                        {
+                            "@type": "TelephoneDetail",
+                            "countryAccessCode": "1",
+                            "phoneNumber": "123456789",
+                            "id": "telephone_1",
+                            "cityCode": "ORD",
+                            "role": "Home"
+                        }
+                    ],
+                    "Email": [
+                        {
+                            "emailType": "TO",
+                            "value": "TravelerOne@gmail.com"
+                        },
+                        {
+                            "emailType": "TO",
+                            "comment": "Primary Email Id",
+                            "value": "TravelerTwo@gmail.com"
+                        }
+                    ],
+                    "TravelDocument": [
+                        {
+                            "@type": "TravelDocumentDetail",
+                            "docNumber": "A123123",
+                            "docType": "Passport",
+                            "expireDate": "2035-12-03",
+                            "issueCountry": "US",
+                            "birthDate": "1986-11-11",
+                            "Gender": "Male",
+                            "PersonName": {
+                                "@type": "PersonName",
+                                "Given": "TESTFIRST",
+                                "Surname": "TESTLAST"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "@type": "Traveler",
+                    "birthDate": "1989-12-01",
+                    "gender": "Male",
+                    "passengerTypeCode": "ADT",
+                    "id": "travelerRefId_2",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "20f1ab18-f774-4868-a9d9-ec6be1186219"
+                    },
+                    "PersonName": {
+                        "@type": "PersonName",
+                        "Given": "TESTFIRSTII TESTMIDDLEII MR",
+                        "Surname": "TESTLASTII ADT"
+                    },
+                    "Telephone": [
+                        {
+                            "@type": "TelephoneDetail",
+                            "countryAccessCode": "1",
+                            "areaCityCode": "909",
+                            "phoneNumber": "123456789",
+                            "extension": "1243",
+                            "id": "telephone_1",
+                            "cityCode": "ORD",
+                            "role": "Office"
+                        }
+                    ],
+                    "TravelDocument": [
+                        {
+                            "@type": "TravelDocumentDetail",
+                            "birthDate": "1989-12-01",
+                            "Gender": "Male",
+                            "PersonName": {
+                                "@type": "PersonName",
+                                "Given": "TESTFIRSTII",
+                                "Middle": "TESTMIDDLEII",
+                                "Surname": "TESTLASTII"
+                            }
+                        },
+                        {
+                            "@type": "TravelDocumentDetail",
+                            "docNumber": "H294F45",
+                            "docType": "Passport",
+                            "expireDate": "2035-12-03",
+                            "issueCountry": "IND",
+                            "birthDate": "1989-12-01",
+                            "Gender": "Male",
+                            "PersonName": {
+                                "@type": "PersonName",
+                                "Given": "TESTFIRSTII",
+                                "Middle": "TESTMIDDLEII",
+                                "Surname": "TESTLASTII"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "TravelerProduct": [
+                {
+                    "@type": "TravelerProduct",
+                    "id": "travelerProduct_1",
+                    "TravelerRef": "travelerRefId_1",
+                    "OfferRef": "offer_1"
+                },
+                {
+                    "@type": "TravelerProduct",
+                    "id": "travelerProduct_2",
+                    "TravelerRef": "travelerRefId_2",
+                    "OfferRef": "offer_1"
+                }
+            ],
+            "FormOfPayment": [
+                {
+                    "@type": "FormOfPaymentPaymentCard",
+                    "id": "formOfPayment_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "aa361e45-eae9-46f1-82ee-4c1e474a1642"
+                    },
+                    "PaymentCard": {
+                        "@type": "PaymentCard",
+                        "expireDate": "1228",
+                        "approvalCode": "123456",
+                        "CardCode": "VI",
+                        "CardNumber": {
+                            "@type": "CardNumber",
+                            "PlainText": "XXXXXXXXXXXX8769"
+                        }
+                    }
+                }
+            ],
+            "Payment": [
+                {
+                    "@type": "Payment",
+                    "id": "payment_1",
+                    "PaymentRef": "payment_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "6ace193b-b07e-4fc8-a4c1-1727ba6a5323"
+                    },
+                    "Amount": {
+                        "minorUnit": 2,
+                        "value": 940.19
+                    },
+                    "FormOfPaymentIdentifier": {
+                        "FormOfPaymentRef": "formOfPayment_1"
+                    }
+                },
+                {
+                    "@type": "Payment",
+                    "id": "payment_2",
+                    "PaymentRef": "payment_2",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "634c8a4a-e3a9-4788-85bf-c9ae30f69d46"
+                    },
+                    "Amount": {
+                        "minorUnit": 2,
+                        "value": 940.19
+                    },
+                    "FormOfPaymentIdentifier": {
+                        "FormOfPaymentRef": "formOfPayment_1"
+                    }
+                }
+            ],
+            "Receipt": [
+                {
+                    "@type": "ReceiptConfirmation",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "cf68d0f0-3fde-4d57-96aa-268b66b93002"
+                    },
+                    "Confirmation": {
+                        "@type": "ConfirmationHold",
+                        "OfferStatus": {
+                            "@type": "OfferStatusAir",
+                            "StatusAir": [
+                                {
+                                    "flightRefs": [
+                                        "Flight_01",
+                                        "Flight_02",
+                                        "Flight_03"
+                                    ],
+                                    "code": "HK",
+                                    "value": "Confirmed"
+                                }
+                            ]
+                        },
+                        "Locator": {
+                            "source": "1G",
+                            "creationDate": "2025-12-03",
+                            "value": "DVZ961"
+                        }
+                    }
+                },
+                {
+                    "@type": "ReceiptConfirmation",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "6f696e44-1e40-457d-825d-99b6d0eecf24"
+                    },
+                    "Confirmation": {
+                        "@type": "ConfirmationHold",
+                        "Locator": {
+                            "source": "1A",
+                            "value": "DZZ677"
+                        }
+                    }
+                },
+                {
+                    "@type": "ReceiptPayment",
+                    "dateTime": "2025-12-03T22:07:00Z",
+                    "id": "receipt_1",
+                    "ReceiptRef": "receipt_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "c7d457d8-6d67-478c-b068-81c5b5a5666a"
+                    },
+                    "OfferRef": [
+                        "offer_1"
+                    ],
+                    "Document": [
+                        {
+                            "@type": "DocumentTicket",
+                            "Number": "0819905447627",
+                            "TravelerIdentifierRef": {
+                                "passengerTypeCode": "ADT",
+                                "id": "travelerRefId_1",
+                                "value": "df95ed1c-4aa3-4c4c-a04a-5a6b0c145928"
+                            },
+                            "Amount": {
+                                "@type": "Amount",
+                                "CurrencyCode": {
+                                    "decimalPlace": 2,
+                                    "value": "AUD"
+                                },
+                                "Base": 746.04,
+                                "Taxes": {
+                                    "@type": "TaxesDetail",
+                                    "TotalTaxes": 194.15,
+                                    "Tax": [
+                                        {
+                                            "taxCode": "QR",
+                                            "value": 47.08
+                                        },
+                                        {
+                                            "taxCode": "UO",
+                                            "value": 85.47
+                                        },
+                                        {
+                                            "taxCode": "WG",
+                                            "value": 27.1
+                                        },
+                                        {
+                                            "taxCode": "YR",
+                                            "value": 34.5
+                                        }
+                                    ]
+                                },
+                                "Fees": {
+                                    "@type": "FeesDetail",
+                                    "TotalFees": 4.18,
+                                    "Fee": [
+                                        {
+                                            "@type": "Fee",
+                                            "description": "OB fee",
+                                            "FeeAmountOrPercent": {
+                                                "@type": "FeeAmountOrPercentAmount",
+                                                "Amount": {
+                                                    "value": 4.18
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                "Total": 940.19
+                            },
+                            "IssuingPCC": "PCC",
+                            "FiledAmount": {
+                                "currencyCode": "AUD",
+                                "decimalPlace": 2,
+                                "value": 746.04
+                            }
+                        }
+                    ],
+                    "PaymentIdentifier": {
+                        "id": "payment_1",
+                        "PaymentRef": "payment_1",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "6ace193b-b07e-4fc8-a4c1-1727ba6a5323"
+                        }
+                    }
+                },
+                {
+                    "@type": "ReceiptPayment",
+                    "dateTime": "2025-12-03T22:07:00Z",
+                    "id": "receipt_2",
+                    "ReceiptRef": "receipt_2",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "0f7e70c7-1787-40b0-9224-c2cb1b6918e5"
+                    },
+                    "OfferRef": [
+                        "offer_1"
+                    ],
+                    "Document": [
+                        {
+                            "@type": "DocumentTicket",
+                            "Number": "0819905447628",
+                            "TravelerIdentifierRef": {
+                                "passengerTypeCode": "ADT",
+                                "id": "travelerRefId_2",
+                                "value": "35ff5dc9-4a4d-421e-a423-34acce5ec21c"
+                            },
+                            "Amount": {
+                                "@type": "Amount",
+                                "CurrencyCode": {
+                                    "decimalPlace": 2,
+                                    "value": "AUD"
+                                },
+                                "Base": 746.04,
+                                "Taxes": {
+                                    "@type": "TaxesDetail",
+                                    "TotalTaxes": 194.15,
+                                    "Tax": [
+                                        {
+                                            "taxCode": "QR",
+                                            "value": 47.08
+                                        },
+                                        {
+                                            "taxCode": "UO",
+                                            "value": 85.47
+                                        },
+                                        {
+                                            "taxCode": "WG",
+                                            "value": 27.1
+                                        },
+                                        {
+                                            "taxCode": "YR",
+                                            "value": 34.5
+                                        }
+                                    ]
+                                },
+                                "Fees": {
+                                    "@type": "FeesDetail",
+                                    "TotalFees": 4.18,
+                                    "Fee": [
+                                        {
+                                            "@type": "Fee",
+                                            "description": "OB fee",
+                                            "FeeAmountOrPercent": {
+                                                "@type": "FeeAmountOrPercentAmount",
+                                                "Amount": {
+                                                    "value": 4.18
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                "Total": 940.19
+                            },
+                            "IssuingPCC": "PCC",
+                            "FiledAmount": {
+                                "currencyCode": "AUD",
+                                "decimalPlace": 2,
+                                "value": 746.04
+                            }
+                        }
+                    ],
+                    "PaymentIdentifier": {
+                        "id": "payment_2",
+                        "PaymentRef": "payment_2",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "634c8a4a-e3a9-4788-85bf-c9ae30f69d46"
+                        }
+                    }
+                }
+            ],
+            "ReservationComment": [
+                {
+                    "@type": "ReservationComment",
+                    "commentSource": "Supplier",
+                    "shareWith": "Agency",
+                    "shareWithSupplier": [
+                        "QF"
+                    ],
+                    "id": "RSRVComment_1",
+                    "Comment": [
+                        {
+                            "id": "VeiComment_1",
+                            "name": "Vendor Remarks",
+                            "value": "MISSING SSR CTCM MOBILE OR SSR CTCE EMAIL OR SSR CTCR NON-CONSENT FOR QF"
+                        }
+                    ]
+                }
+            ],
+            "SpecialService": [
+                {
+                    "@type": "SpecialService",
+                    "id": "SpecialService_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "f486a4a7-dcd5-4989-892f-c46b6129d394"
+                    },
+                    "AppliesTo": {
+                        "@type": "AppliesToOfferProductSegment",
+                        "OfferIdentifier": {
+                            "offerRef": "offer_1"
+                        },
+                        "ProductIdentifier": {
+                            "productRef": "product_1"
+                        },
+                        "SegmentSequenceList": [
+                            1
+                        ]
+                    },
+                    "Status": {
+                        "value": "Confirmed"
+                    },
+                    "TravelerIdentifier": {
+                        "TravelerRef": "travelerRefId_1",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "988957b8-4261-4732-9e45-e48d195d1016"
+                        }
+                    },
+                    "Quantity": 1,
+                    "FreeText": "0819905447627C1",
+                    "SSRCode": "TKNE"
+                },
+                {
+                    "@type": "SpecialService",
+                    "id": "SpecialService_2",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "562ad7b2-aca6-473c-a8cb-82f9c8524d74"
+                    },
+                    "AppliesTo": {
+                        "@type": "AppliesToOfferProductSegment",
+                        "OfferIdentifier": {
+                            "offerRef": "offer_1"
+                        },
+                        "ProductIdentifier": {
+                            "productRef": "product_1"
+                        },
+                        "SegmentSequenceList": [
+                            1
+                        ]
+                    },
+                    "Status": {
+                        "value": "Confirmed"
+                    },
+                    "TravelerIdentifier": {
+                        "TravelerRef": "travelerRefId_2",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "20f1ab18-f774-4868-a9d9-ec6be1186219"
+                        }
+                    },
+                    "Quantity": 1,
+                    "FreeText": "0819905447628C1",
+                    "SSRCode": "TKNE"
+                },
+                {
+                    "@type": "SpecialService",
+                    "id": "SpecialService_3",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "2f09c679-bbd6-4a5f-b331-d4460cca2700"
+                    },
+                    "AppliesTo": {
+                        "@type": "AppliesToOfferProductSegment",
+                        "OfferIdentifier": {
+                            "offerRef": "offer_1"
+                        },
+                        "ProductIdentifier": {
+                            "productRef": "product_1"
+                        },
+                        "SegmentSequenceList": [
+                            2
+                        ]
+                    },
+                    "Status": {
+                        "value": "Confirmed"
+                    },
+                    "TravelerIdentifier": {
+                        "TravelerRef": "travelerRefId_1",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "988957b8-4261-4732-9e45-e48d195d1016"
+                        }
+                    },
+                    "Quantity": 1,
+                    "FreeText": "0819905447627C2",
+                    "SSRCode": "TKNE"
+                },
+                {
+                    "@type": "SpecialService",
+                    "id": "SpecialService_4",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "84557eb4-7e47-4b1e-8ef2-4280378a800e"
+                    },
+                    "AppliesTo": {
+                        "@type": "AppliesToOfferProductSegment",
+                        "OfferIdentifier": {
+                            "offerRef": "offer_1"
+                        },
+                        "ProductIdentifier": {
+                            "productRef": "product_1"
+                        },
+                        "SegmentSequenceList": [
+                            2
+                        ]
+                    },
+                    "Status": {
+                        "value": "Confirmed"
+                    },
+                    "TravelerIdentifier": {
+                        "TravelerRef": "travelerRefId_2",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "20f1ab18-f774-4868-a9d9-ec6be1186219"
+                        }
+                    },
+                    "Quantity": 1,
+                    "FreeText": "0819905447628C2",
+                    "SSRCode": "TKNE"
+                },
+                {
+                    "@type": "SpecialService",
+                    "id": "SpecialService_5",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "563a5379-dac8-4a50-af75-2c45864c3d82"
+                    },
+                    "AppliesTo": {
+                        "@type": "AppliesToOfferProductSegment",
+                        "OfferIdentifier": {
+                            "offerRef": "offer_1"
+                        },
+                        "ProductIdentifier": {
+                            "productRef": "product_2"
+                        },
+                        "SegmentSequenceList": [
+                            3
+                        ]
+                    },
+                    "Status": {
+                        "value": "Confirmed"
+                    },
+                    "TravelerIdentifier": {
+                        "TravelerRef": "travelerRefId_1",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "988957b8-4261-4732-9e45-e48d195d1016"
+                        }
+                    },
+                    "Quantity": 1,
+                    "FreeText": "0819905447627C3",
+                    "SSRCode": "TKNE"
+                },
+                {
+                    "@type": "SpecialService",
+                    "id": "SpecialService_6",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "1f0550a7-d229-4996-b5dd-750cdab42955"
+                    },
+                    "AppliesTo": {
+                        "@type": "AppliesToOfferProductSegment",
+                        "OfferIdentifier": {
+                            "offerRef": "offer_1"
+                        },
+                        "ProductIdentifier": {
+                            "productRef": "product_2"
+                        },
+                        "SegmentSequenceList": [
+                            3
+                        ]
+                    },
+                    "Status": {
+                        "value": "Confirmed"
+                    },
+                    "TravelerIdentifier": {
+                        "TravelerRef": "travelerRefId_2",
+                        "Identifier": {
+                            "authority": "Travelport",
+                            "value": "20f1ab18-f774-4868-a9d9-ec6be1186219"
+                        }
+                    },
+                    "Quantity": 1,
+                    "FreeText": "0819905447628C3",
+                    "SSRCode": "TKNE"
+                }
+            ],
+            "ReservationDisplaySequence": {
+                "@type": "ReservationDisplaySequence",
+                "DisplaySequence": [
+                    {
+                        "@type": "DisplaySequence",
+                        "displaySequence": 1,
+                        "OfferRef": "offer_1",
+                        "ProductRef": "product_1",
+                        "Sequence": 1
+                    },
+                    {
+                        "@type": "DisplaySequence",
+                        "displaySequence": 2,
+                        "OfferRef": "offer_1",
+                        "ProductRef": "product_1",
+                        "Sequence": 2
+                    },
+                    {
+                        "@type": "DisplaySequence",
+                        "displaySequence": 3,
+                        "OfferRef": "offer_1",
+                        "ProductRef": "product_2",
+                        "Sequence": 3
+                    }
+                ]
+            }
+        }
+    }
+}

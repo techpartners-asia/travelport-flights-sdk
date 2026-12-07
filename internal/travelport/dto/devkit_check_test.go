@@ -1,4 +1,4 @@
-package flights
+package dto
 
 import (
 	"bytes"

@@ -1,54 +1,77 @@
 # travelport-flights-sdk (Go)
 
+Go client for the Travelport TripServices **Flights API v11 (GDS)**: search,
+price, hold, ticket, cancel. It is built from the *V11 GDS Air Full Payload
+DevKit v26.11.1* and laid out like
+[amadeus-hotel-integration](https://github.com/techpartners-asia/amadeus-hotel-integration):
+bounded contexts, domain types, and Travelport's wire format hidden under
+`internal/`.
+
 ```bash
 go get github.com/techpartners-asia/travelport-flights-sdk
 ```
 
-Import as `flights "github.com/techpartners-asia/travelport-flights-sdk"`.
-
-Go client for the Travelport TripServices **Flights API v11 (GDS)**, built from the
-*V11 GDS Air Full Payload DevKit v26.11.1* Postman collection. Every request in that kit
-has a method here; anything else can go through `Client.Do`.
-
 ```go
-c, err := flights.New(flights.Config{
-    Username: os.Getenv("TP_USERNAME"), Password: os.Getenv("TP_PASSWORD"),
-    ClientID: os.Getenv("TP_CLIENT_ID"), ClientSecret: os.Getenv("TP_CLIENT_SECRET"),
-    AccessGroup: os.Getenv("TP_ACCESS_GROUP"),
-    // BaseURL/AuthURL default to pre-production (api.pp / auth.pp.travelport.net)
+client, err := sdk.New(sdk.Config{
+    Username:     os.Getenv("TRAVELPORT_USERNAME"),
+    Password:     os.Getenv("TRAVELPORT_PASSWORD"),
+    ClientID:     os.Getenv("TRAVELPORT_CLIENT_ID"),
+    ClientSecret: os.Getenv("TRAVELPORT_CLIENT_SECRET"),
+    AccessGroup:  os.Getenv("TRAVELPORT_ACCESS_GROUP"),
+    // BaseURL/AuthURL default to pre-production (api.pp / auth.pp.travelport.net).
 })
 
-ctx := context.Background()
-search, _ := c.Search(ctx, searchBody, flights.WithHeader("taxBreakDown", "true"))
-priced, _ := c.Price(ctx, priceBody)
-wbResp, _ := c.CreateWorkbench(ctx, nil)
-_, _ = c.AddTraveler(ctx, wbID, travelerBody)
-_, _ = c.AddOffer(ctx, wbID, offerBody)
-held, _ := c.Commit(ctx, wbID, nil)               // held booking (PNR)
-_, _ = c.CreateWorkbenchFromLocator(ctx, pnr)     // later: ticket it
-_, _ = c.AddFormOfPayment(ctx, wbID2, fopBody)
-_, _ = c.AddPayment(ctx, wbID2, paymentBody)
-_, _ = c.Commit(ctx, wbID2, nil)
+found, _ := client.Offers.Search(ctx, offers.SearchQuery{
+    Routes:     []offers.Route{{From: "ULN", To: "ICN", Date: day}},
+    Passengers: itinerary.Passengers{Adults: 1},
+})
+priced, _ := client.Offers.Price(ctx, found[0])        // live inventory + fare rules
+held, _ := client.Booking.Hold(ctx, booking.HoldRequest{Offer: priced.Offer, Travelers: travelers})
+ticketed, _ := client.Booking.Issue(ctx, held.Locator) // agency cash payment
+_ = client.Tickets.Void(ctx, ticketed.Tickets[0].Number)
+_, _ = client.Booking.Cancel(ctx, held.Locator)
 ```
 
-- Requests and responses are typed Go structs generated from the Flights OpenAPI spec
-  v11.37.3 (`openapi/`, from https://app.swaggerhub.com/apis/TravelportAPI/TPAirExchangeAncillaries)
-  into `types_gen.go`. Polymorphic (`@type`) base types carry the fields of all their subtypes,
-  so set `Type` to the concrete `@type` you send. Regenerate with `go generate ./...`.
-- Where the spec is wrong, `flights.go` overrides it: `AddAncillaryOffer` → `AncillaryOfferResponse`,
-  `DivideReservation` → `DivideResponse`. For payloads the spec can't express (the DevKit sends a few
-  fields it lacks, e.g. `SpecialServiceID`, `FareSelectionDetail`), use `c.Do(ctx, method, path, anyBody)`.
-- OAuth (password grant) tokens are cached and refreshed 60s before expiry.
-- Non-2xx responses return `*flights.APIError` with status and body.
-- Some kit requests send a different `Content-Version` (e.g. `6_1` for workbench retrieve);
-  override per call with `flights.WithHeader("Content-Version", "6_1")`.
+## Layout
+
+| Package | What it does |
+|---|---|
+| `sdk` (root) | `Config`, `New`, `Client{Offers, Booking, Tickets}`, error aliases |
+| `offers` | `Search` (journeys joined across legs), `Price` (re-price + penalties, baggage) |
+| `booking` | `Hold`, `Get`, `Issue`, `Cancel`, all through a reservation workbench |
+| `tickets` | `Get`, `Void` |
+| `itinerary` | shared kernel: `Passengers`, `Leg`, `Segment`, `Cabin` |
+| `money` | `Money` in integer minor units |
+| `apierr` | `APIError`, sentinels, `ValidationError` |
+| `internal/travelport` | OAuth token cache, transport, `Do[T]` |
+| `internal/travelport/dto` | wire structs generated from the OpenAPI spec |
+| `internal/mapping` | wire ↔ itinerary translation shared by contexts |
+| `internal/travelporttest` | fake Travelport server for the tests |
+
+## Errors
+
+Every call returns `*sdk.APIError` (status, Travelport messages, transaction id)
+or a `ValidationError` raised before any network call. Match the kind:
+
+```go
+errors.Is(err, sdk.ErrRejected)   // 2xx with errors only: no seats, fare gone, sell failed
+errors.Is(err, sdk.ErrNotFound)   // unknown locator or ticket
+errors.Is(err, sdk.ErrServer)     // 5xx, worth retrying
+errors.Is(err, sdk.ErrValidation) // the SDK refused the request
+```
+
+## Tests
 
 ```bash
-go test ./...
+go test ./...                                   # offline, against DevKit replies
+go test -tags live -v ./livetest                # pre-production; needs TRAVELPORT_* env
+TP_DEVKIT=/path/to/devkit.json go test ./internal/travelport/dto  # generated types vs every DevKit example
 ```
 
-Check the generated types against every DevKit example (all 83 responses decode; spec gaps are logged):
+Regenerate the wire types after a spec update with `go generate ./internal/travelport/dto`.
 
-```bash
-TP_DEVKIT="/path/to/V11 JSON API Dev Kit GDS Air Full Payload Path v26.11.1.json" go test -run DevKit -v ./...
-```
+## Not covered
+
+Seat maps, ancillaries, exchanges, queues, remarks, order divide and fare-rule
+text are in the spec and the generated types but have no domain service yet.
+See `docs/superpowers/specs/2026-12-07-ddd-restructure-design.md`.

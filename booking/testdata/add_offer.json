@@ -1,0 +1,14 @@
+{
+    "OfferListResponse": {
+        "@type": "OfferListResponse",
+        "OfferID": [
+            {
+                "@type": "OfferID",
+                "Identifier": {
+                    "authority": "Travelport",
+                    "value": "6e97fd0d-c6ff-4ee2-b60a-7c513ee16392"
+                }
+            }
+        ]
+    }
+}
