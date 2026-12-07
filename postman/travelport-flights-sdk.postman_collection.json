@@ -34,6 +34,8 @@
           "pm.request.headers.upsert({ key: \"Authorization\", value: \"Bearer {{accessToken}}\" });",
           "if (pm.environment.get(\"accessGroup\")) {",
           "    pm.request.headers.upsert({ key: \"XAUTH_TRAVELPORT_ACCESSGROUP\", value: \"{{accessGroup}}\" });",
+          "} else if (pm.environment.get(\"pcc\")) {",
+          "    pm.request.headers.upsert({ key: \"TVP-PCC-CORE\", value: \"{{pcc}}\" });",
           "}",
           "pm.request.headers.upsert({ key: \"Content-Version\", value: \"{{version}}\" });",
           "pm.request.headers.upsert({ key: \"Accept-Version\", value: \"{{version}}\" });",

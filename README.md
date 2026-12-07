@@ -17,7 +17,7 @@ client, err := sdk.New(sdk.Config{
     Password:     os.Getenv("TRAVELPORT_PASSWORD"),
     ClientID:     os.Getenv("TRAVELPORT_CLIENT_ID"),
     ClientSecret: os.Getenv("TRAVELPORT_CLIENT_SECRET"),
-    AccessGroup:  os.Getenv("TRAVELPORT_ACCESS_GROUP"),
+    AccessGroup:  os.Getenv("TRAVELPORT_ACCESS_GROUP"), // or PCC: "79JP_1G" (TVP-PCC-CORE)
     // BaseURL/AuthURL default to pre-production (api.pp / auth.pp.travelport.net).
 })
 
@@ -82,7 +82,7 @@ folders top to bottom. Issue and the ticket calls are skipped unless `runIssue=t
 npx newman run postman/travelport-flights-sdk.postman_collection.json \
   -e postman/preprod.postman_environment.json \
   --env-var username=... --env-var password=... --env-var clientId=... \
-  --env-var clientSecret=... --env-var accessGroup=...
+  --env-var clientSecret=... --env-var accessGroup=...   # or --env-var pcc=79JP_1G
 ```
 
 Regenerate after changing a flow with `python3 -I tools/postman.py postman`.

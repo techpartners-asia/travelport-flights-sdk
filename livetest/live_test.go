@@ -4,7 +4,8 @@
 // credentials from the environment only and skips without them:
 //
 //	TRAVELPORT_USERNAME, TRAVELPORT_PASSWORD, TRAVELPORT_CLIENT_ID,
-//	TRAVELPORT_CLIENT_SECRET, TRAVELPORT_ACCESS_GROUP
+//	TRAVELPORT_CLIENT_SECRET, and TRAVELPORT_ACCESS_GROUP or TRAVELPORT_PCC
+//	("{PCC}_{GDS}", e.g. 79JP_1G)
 //
 //	go test -tags live -v ./livetest
 //
@@ -31,8 +32,9 @@ func client(t *testing.T) *sdk.Client {
 		ClientID:     os.Getenv("TRAVELPORT_CLIENT_ID"),
 		ClientSecret: os.Getenv("TRAVELPORT_CLIENT_SECRET"),
 		AccessGroup:  os.Getenv("TRAVELPORT_ACCESS_GROUP"),
+		PCC:          os.Getenv("TRAVELPORT_PCC"),
 	}
-	if cfg.Username == "" || cfg.AccessGroup == "" {
+	if cfg.Username == "" || (cfg.AccessGroup == "" && cfg.PCC == "") {
 		t.Skip("Travelport credentials not set")
 	}
 	c, err := sdk.New(cfg)
