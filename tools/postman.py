@@ -24,13 +24,15 @@ def req(name, method, path, body=None, test="", pre="", query=None, desc=""):
     if test: ev.append({"listen": "test", "script": {"type": "text/javascript", "exec": js(test)}})
     return {"name": name, "event": ev, "request": r}
 
-OK = 'if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));\npm.test("HTTP 2xx", () => pm.expect(pm.response.code).to.be.within(200, 299));\nconst body = pm.response.json();\n'
+OK = 'if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));\npm.test("HTTP 2xx", () => pm.expect(pm.response.code).to.be.within(200, 299));\nlet body = {};\ntry { body = pm.response.json(); } catch (e) { console.log("not JSON:", e.message); }\n'
 
 def no_errors(key):
     return f'''pm.test("no Travelport errors", () => {{
     const r = body.{key} && body.{key}.Result;
     pm.expect(r && r.Error ? r.Error.map(e => e.Message).join("; ") : "").to.equal("");
 }});
+// The checks above already failed: stop before reading fields that are not there.
+if (pm.response.code >= 300 || !body.{key} || (body.{key}.Result && body.{key}.Result.Error)) return;
 '''
 
 # ---- collection-level: token + common headers ----
@@ -96,7 +98,10 @@ search_test = OK + no_errors("CatalogProductOfferingsResponse") + r'''
 // Same mapping as offers.Search + internal/mapping.ProductsQuery: pin the
 // first offer's flights and booking classes into a price request.
 const resp = body.CatalogProductOfferingsResponse;
-const offering = resp.CatalogProductOfferings.CatalogProductOffering[0];
+const offerings = (resp.CatalogProductOfferings || {}).CatalogProductOffering || [];
+pm.test("offers returned", () => pm.expect(offerings.length).to.be.above(0));
+if (!offerings.length) return;
+const offering = offerings[0];
 const pbo = offering.ProductBrandOptions[0].ProductBrandOffering[0];
 const list = t => (resp.ReferenceList.find(l => l["@type"] === t) || {});
 const product = list("ReferenceListProduct").Product.find(p => p.id === pbo.Product[0].productRef);

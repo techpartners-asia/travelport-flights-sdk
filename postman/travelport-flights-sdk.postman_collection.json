@@ -119,16 +119,22 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.CatalogProductOfferingsResponse && body.CatalogProductOfferingsResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.CatalogProductOfferingsResponse || (body.CatalogProductOfferingsResponse.Result && body.CatalogProductOfferingsResponse.Result.Error)) return;",
                   "",
                   "// Same mapping as offers.Search + internal/mapping.ProductsQuery: pin the",
                   "// first offer's flights and booking classes into a price request.",
                   "const resp = body.CatalogProductOfferingsResponse;",
-                  "const offering = resp.CatalogProductOfferings.CatalogProductOffering[0];",
+                  "const offerings = (resp.CatalogProductOfferings || {}).CatalogProductOffering || [];",
+                  "pm.test(\"offers returned\", () => pm.expect(offerings.length).to.be.above(0));",
+                  "if (!offerings.length) return;",
+                  "const offering = offerings[0];",
                   "const pbo = offering.ProductBrandOptions[0].ProductBrandOffering[0];",
                   "const list = t => (resp.ReferenceList.find(l => l[\"@type\"] === t) || {});",
                   "const product = list(\"ReferenceListProduct\").Product.find(p => p.id === pbo.Product[0].productRef);",
@@ -206,11 +212,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.OfferListResponse && body.OfferListResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.OfferListResponse || (body.OfferListResponse.Result && body.OfferListResponse.Result.Error)) return;",
                   "",
                   "const offer = body.OfferListResponse.OfferID[0];",
                   "pm.test(\"priced\", () => pm.expect(offer.Price.TotalPrice).to.be.above(0));",
@@ -262,11 +271,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;",
                   "",
                   "const id = body.ReservationResponse.Reservation.Identifier.value;",
                   "pm.test(\"workbench opened\", () => pm.expect(id).to.be.a(\"string\"));",
@@ -313,11 +325,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.TravelerResponse && body.TravelerResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
-                  "});"
+                  "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.TravelerResponse || (body.TravelerResponse.Result && body.TravelerResponse.Result.Error)) return;"
                 ]
               }
             }
@@ -362,11 +377,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.OfferListResponse && body.OfferListResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
-                  "});"
+                  "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.OfferListResponse || (body.OfferListResponse.Result && body.OfferListResponse.Result.Error)) return;"
                 ]
               }
             }
@@ -412,11 +430,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;",
                   "",
                   "const r = body.ReservationResponse.Reservation;",
                   "const loc = (r.Receipt || []).map(x => x.Confirmation && x.Confirmation.Locator).find(l => l && l.source === \"1G\");",
@@ -472,11 +493,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;",
                   "",
                   "const r = body.ReservationResponse.Reservation;",
                   "const loc = (r.Receipt || []).map(x => x.Confirmation && x.Confirmation.Locator).find(l => l && l.source === \"1G\");",
@@ -535,11 +559,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;",
                   "",
                   "const id = body.ReservationResponse.Reservation.Identifier.value;",
                   "pm.test(\"workbench opened\", () => pm.expect(id).to.be.a(\"string\"));",
@@ -602,11 +629,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.FormOfPaymentResponse && body.FormOfPaymentResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.FormOfPaymentResponse || (body.FormOfPaymentResponse.Result && body.FormOfPaymentResponse.Result.Error)) return;",
                   "",
                   "pm.collectionVariables.set(\"fopIdentifier\", body.FormOfPaymentResponse.FormOfPayment.Identifier.value);"
                 ]
@@ -664,11 +694,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.PaymentResponse && body.PaymentResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
-                  "});"
+                  "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.PaymentResponse || (body.PaymentResponse.Result && body.PaymentResponse.Result.Error)) return;"
                 ]
               }
             }
@@ -724,11 +757,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;",
                   "",
                   "const r = body.ReservationResponse.Reservation;",
                   "const loc = (r.Receipt || []).map(x => x.Confirmation && x.Confirmation.Locator).find(l => l && l.source === \"1G\");",
@@ -796,11 +832,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.TicketListResponse && body.TicketListResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.TicketListResponse || (body.TicketListResponse.Result && body.TicketListResponse.Result.Error)) return;",
                   "pm.test(\"ticket\", () => pm.expect(body.TicketListResponse.TicketID.length).to.be.above(0));"
                 ]
               }
@@ -847,7 +886,8 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();"
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }"
                 ]
               }
             }
@@ -896,11 +936,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
                   "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;",
                   "",
                   "const id = body.ReservationResponse.Reservation.Identifier.value;",
                   "pm.test(\"workbench opened\", () => pm.expect(id).to.be.a(\"string\"));",
@@ -945,11 +988,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
-                  "});"
+                  "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;"
                 ]
               }
             }
@@ -993,11 +1039,14 @@
                 "exec": [
                   "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
                   "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "const body = pm.response.json();",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { console.log(\"not JSON:\", e.message); }",
                   "pm.test(\"no Travelport errors\", () => {",
                   "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
                   "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
-                  "});"
+                  "});",
+                  "// The checks above already failed: stop before reading fields that are not there.",
+                  "if (pm.response.code >= 300 || !body.ReservationResponse || (body.ReservationResponse.Result && body.ReservationResponse.Result.Error)) return;"
                 ]
               }
             }
