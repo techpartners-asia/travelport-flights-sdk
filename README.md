@@ -70,6 +70,23 @@ TP_DEVKIT=/path/to/devkit.json go test ./internal/travelport/dto  # generated ty
 
 Regenerate the wire types after a spec update with `go generate ./internal/travelport/dto`.
 
+## Postman
+
+`postman/` holds a collection of exactly the calls the SDK makes, in order:
+offers.Search → offers.Price → booking.Hold → Get → Issue → tickets.Get/Void → booking.Cancel.
+Each request saves what the next needs (price payload, workbench id, locator, ticket number).
+Import it with `preprod.postman_environment.json`, fill in the secret values, and run the
+folders top to bottom. Issue and the ticket calls are skipped unless `runIssue=true`.
+
+```bash
+npx newman run postman/travelport-flights-sdk.postman_collection.json \
+  -e postman/preprod.postman_environment.json \
+  --env-var username=... --env-var password=... --env-var clientId=... \
+  --env-var clientSecret=... --env-var accessGroup=...
+```
+
+Regenerate after changing a flow with `python3 -I tools/postman.py postman`.
+
 ## Not covered
 
 Seat maps, ancillaries, exchanges, queues, remarks, order divide and fare-rule
