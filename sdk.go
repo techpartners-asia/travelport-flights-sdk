@@ -73,6 +73,7 @@ func New(cfg Config) (*Client, error) {
 		ClientID:     cfg.ClientID,
 		ClientSecret: cfg.ClientSecret,
 		AccessGroup:  cfg.AccessGroup,
+		PCC:          cfg.PCC,
 		BaseURL:      base,
 		AuthURL:      auth,
 		Version:      apiVersion,

@@ -42,8 +42,9 @@ const (
 // root package imports this one and the dependency cannot run both ways.
 type Options struct {
 	Username, Password, ClientID, ClientSecret string
-	// AccessGroup is sent as XAUTH_TRAVELPORT_ACCESSGROUP on every call.
-	AccessGroup string
+	// AccessGroup is sent as XAUTH_TRAVELPORT_ACCESSGROUP on every call;
+	// when empty, PCC ("{PCC}_{GDS}") is sent as TVP-PCC-CORE instead.
+	AccessGroup, PCC string
 	// BaseURL is the API root without the version, e.g. https://api.pp.travelport.net.
 	BaseURL string
 	// AuthURL is the OAuth token endpoint.
@@ -60,6 +61,7 @@ type Client struct {
 	base        string
 	version     string
 	accessGroup string
+	pcc         string
 	http        *http.Client
 	tokens      *tokenManager
 	logger      *slog.Logger
@@ -84,6 +86,7 @@ func NewClient(opts Options) *Client {
 		base:        strings.TrimRight(opts.BaseURL, "/"),
 		version:     opts.Version,
 		accessGroup: opts.AccessGroup,
+		pcc:         opts.PCC,
 		http:        httpClient,
 		logger:      logger,
 		tokens: &tokenManager{
@@ -204,7 +207,11 @@ func (c *Client) build(ctx context.Context, r Request, token string) (*http.Requ
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Accept", mimeJSON)
 	req.Header.Set(headerContentType, mimeJSON)
-	req.Header.Set("XAUTH_TRAVELPORT_ACCESSGROUP", c.accessGroup)
+	if c.accessGroup != "" {
+		req.Header.Set("XAUTH_TRAVELPORT_ACCESSGROUP", c.accessGroup)
+	} else {
+		req.Header.Set("TVP-PCC-CORE", c.pcc)
+	}
 	req.Header.Set("Content-Version", c.version)
 	req.Header.Set("Accept-Version", c.version)
 	return req, size, nil

@@ -59,6 +59,8 @@ if (!pm.collectionVariables.get("accessToken") || Date.now() > exp) {
 pm.request.headers.upsert({ key: "Authorization", value: "Bearer {{accessToken}}" });
 if (pm.environment.get("accessGroup")) {
     pm.request.headers.upsert({ key: "XAUTH_TRAVELPORT_ACCESSGROUP", value: "{{accessGroup}}" });
+} else if (pm.environment.get("pcc")) {
+    pm.request.headers.upsert({ key: "TVP-PCC-CORE", value: "{{pcc}}" });
 }
 pm.request.headers.upsert({ key: "Content-Version", value: "{{version}}" });
 pm.request.headers.upsert({ key: "Accept-Version", value: "{{version}}" });
@@ -232,7 +234,7 @@ env = {"name": "Travelport pre-production", "values": [
         ("authURL", "https://auth.pp.travelport.net/oauth/token", "default"),
         ("version", "11", "default"),
         ("username", "", "secret"), ("password", "", "secret"),
-        ("clientId", "", "secret"), ("clientSecret", "", "secret"), ("accessGroup", "", "secret"),
+        ("clientId", "", "secret"), ("clientSecret", "", "secret"), ("accessGroup", "", "secret"), ("pcc", "", "secret"),
         ("origin", "SYD", "default"), ("destination", "MEL", "default"), ("daysAhead", "30", "default"),
         ("runIssue", "false", "default"),
     ]]}
