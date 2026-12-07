@@ -1,0 +1,1035 @@
+{
+  "info": {
+    "name": "travelport-flights-sdk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "The calls the Go SDK makes, in order: offers.Search, offers.Price, booking.Hold/Get/Issue/Cancel, tickets.Get/Void. Run the folders top to bottom; each saves what the next needs. Issue and the ticket calls are skipped unless runIssue=true."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Fetch (or reuse) the OAuth token, like the SDK's token manager.",
+          "const exp = Number(pm.collectionVariables.get(\"tokenExpires\") || 0);",
+          "if (!pm.collectionVariables.get(\"accessToken\") || Date.now() > exp) {",
+          "    pm.sendRequest({",
+          "        url: pm.environment.get(\"authURL\"),",
+          "        method: \"POST\",",
+          "        header: { \"Content-Type\": \"application/x-www-form-urlencoded\" },",
+          "        body: { mode: \"urlencoded\", urlencoded: [",
+          "            { key: \"grant_type\", value: \"password\" },",
+          "            { key: \"username\", value: pm.environment.get(\"username\") },",
+          "            { key: \"password\", value: pm.environment.get(\"password\") },",
+          "            { key: \"client_id\", value: pm.environment.get(\"clientId\") },",
+          "            { key: \"client_secret\", value: pm.environment.get(\"clientSecret\") },",
+          "        ]},",
+          "    }, (err, res) => {",
+          "        if (err || res.code !== 200) { console.error(\"token failed\", err || res.code); return; }",
+          "        const t = res.json();",
+          "        pm.collectionVariables.set(\"accessToken\", t.access_token);",
+          "        pm.collectionVariables.set(\"tokenExpires\", Date.now() + (t.expires_in - 60) * 1000);",
+          "    });",
+          "}",
+          "pm.request.headers.upsert({ key: \"Authorization\", value: \"Bearer {{accessToken}}\" });",
+          "if (pm.environment.get(\"accessGroup\")) {",
+          "    pm.request.headers.upsert({ key: \"XAUTH_TRAVELPORT_ACCESSGROUP\", value: \"{{accessGroup}}\" });",
+          "}",
+          "pm.request.headers.upsert({ key: \"Content-Version\", value: \"{{version}}\" });",
+          "pm.request.headers.upsert({ key: \"Accept-Version\", value: \"{{version}}\" });",
+          "pm.request.headers.upsert({ key: \"Content-Type\", value: \"application/json\" });",
+          "pm.request.headers.upsert({ key: \"Accept\", value: \"application/json\" });"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "tokenExpires",
+      "value": ""
+    },
+    {
+      "key": "departureDate",
+      "value": ""
+    },
+    {
+      "key": "pricePayload",
+      "value": ""
+    },
+    {
+      "key": "workbenchId",
+      "value": ""
+    },
+    {
+      "key": "locator",
+      "value": ""
+    },
+    {
+      "key": "offerRef",
+      "value": ""
+    },
+    {
+      "key": "offerIdentifier",
+      "value": ""
+    },
+    {
+      "key": "offerTotal",
+      "value": ""
+    },
+    {
+      "key": "offerCurrency",
+      "value": ""
+    },
+    {
+      "key": "fopIdentifier",
+      "value": ""
+    },
+    {
+      "key": "ticketNumber",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Offers",
+      "item": [
+        {
+          "name": "Search (offers.Search)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date(Date.now() + Number(pm.environment.get(\"daysAhead\") || 30) * 864e5);",
+                  "pm.collectionVariables.set(\"departureDate\", d.toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.CatalogProductOfferingsResponse && body.CatalogProductOfferingsResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "// Same mapping as offers.Search + internal/mapping.ProductsQuery: pin the",
+                  "// first offer's flights and booking classes into a price request.",
+                  "const resp = body.CatalogProductOfferingsResponse;",
+                  "const offering = resp.CatalogProductOfferings.CatalogProductOffering[0];",
+                  "const pbo = offering.ProductBrandOptions[0].ProductBrandOffering[0];",
+                  "const list = t => (resp.ReferenceList.find(l => l[\"@type\"] === t) || {});",
+                  "const product = list(\"ReferenceListProduct\").Product.find(p => p.id === pbo.Product[0].productRef);",
+                  "const flights = list(\"ReferenceListFlight\").Flight;",
+                  "const brands = list(\"ReferenceListBrand\").Brand || [];",
+                  "const pf = product.PassengerFlight[0];",
+                  "const criteria = product.FlightSegment.map(fs => {",
+                  "    const f = flights.find(x => x.id === fs.Flight.FlightRef);",
+                  "    const fp = pf.FlightProduct.find(p => p.segmentSequence.includes(fs.sequence));",
+                  "    const brand = fp.Brand && brands.find(b => b.id === fp.Brand.BrandRef);",
+                  "    const c = {",
+                  "        \"@type\": \"SpecificFlightCriteria\", carrier: f.carrier, flightNumber: f.number,",
+                  "        departureDate: f.Departure.date, departureTime: f.Departure.time,",
+                  "        arrivalDate: f.Arrival.date, arrivalTime: f.Arrival.time,",
+                  "        from: f.Departure.location, to: f.Arrival.location,",
+                  "        cabin: fp.cabin, classOfService: fp.classOfService, segmentSequence: fs.sequence,",
+                  "    };",
+                  "    if (brand) c.brandTier = brand.tier;",
+                  "    if (f.AvailabilitySourceCode) c.AvailabilitySourceCode = f.AvailabilitySourceCode;",
+                  "    if (fs.boundFlightsInd) c.boundFlightsInd = true;",
+                  "    return c;",
+                  "});",
+                  "const price = {",
+                  "    \"@type\": \"OfferQueryBuildFromProducts\",",
+                  "    BuildFromProductsRequest: {",
+                  "        \"@type\": \"BuildFromProductsRequestAir\",",
+                  "        PassengerCriteria: [{ \"@type\": \"PassengerCriteria\", number: 1, passengerTypeCode: \"ADT\" }],",
+                  "        ProductCriteriaAir: [{ \"@type\": \"ProductCriteriaAir\", sequence: 1, SpecificFlightCriteria: criteria }],",
+                  "    },",
+                  "    validateInventoryInd: true,",
+                  "};",
+                  "pm.collectionVariables.set(\"pricePayload\", JSON.stringify(price));",
+                  "pm.test(\"an offer to price\", () => pm.expect(criteria.length).to.be.above(0));",
+                  "console.log(\"offer\", criteria.map(c => c.carrier + c.flightNumber + \" \" + c.classOfService).join(\", \"),",
+                  "            pbo.BestCombinablePrice && pbo.BestCombinablePrice.TotalPrice);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/catalog/search/catalogproductofferings",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "catalog",
+                "search",
+                "catalogproductofferings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"CatalogProductOfferingsQueryRequest\",\n  \"CatalogProductOfferingsRequest\": {\n    \"@type\": \"CatalogProductOfferingsRequestAir\",\n    \"maxNumberOfUpsellsToReturn\": 1,\n    \"contentSourceList\": [\n      \"GDS\"\n    ],\n    \"PassengerCriteria\": [\n      {\n        \"@type\": \"PassengerCriteria\",\n        \"number\": 1,\n        \"passengerTypeCode\": \"ADT\"\n      }\n    ],\n    \"SearchCriteriaFlight\": [\n      {\n        \"@type\": \"SearchCriteriaFlight\",\n        \"departureDate\": \"{{departureDate}}\",\n        \"From\": {\n          \"value\": \"{{origin}}\"\n        },\n        \"To\": {\n          \"value\": \"{{destination}}\"\n        }\n      }\n    ],\n    \"CustomResponseModifiersAir\": {\n      \"@type\": \"CustomResponseModifiersAir\",\n      \"SearchRepresentation\": \"Journey\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Price (offers.Price)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.OfferListResponse && body.OfferListResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const offer = body.OfferListResponse.OfferID[0];",
+                  "pm.test(\"priced\", () => pm.expect(offer.Price.TotalPrice).to.be.above(0));",
+                  "console.log(\"priced\", offer.Price.TotalPrice, offer.Price.CurrencyCode.value);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/price/offers/buildfromproducts",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "price",
+                "offers",
+                "buildfromproducts"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{{pricePayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Booking.Hold",
+      "item": [
+        {
+          "name": "Open workbench",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const id = body.ReservationResponse.Reservation.Identifier.value;",
+                  "pm.test(\"workbench opened\", () => pm.expect(id).to.be.a(\"string\"));",
+                  "pm.collectionVariables.set(\"workbenchId\", id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/session/reservationworkbench",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "session",
+                "reservationworkbench"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"ReservationID\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add traveler",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.TravelerResponse && body.TravelerResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/traveler/reservationworkbench/{{workbenchId}}/travelers",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "traveler",
+                "reservationworkbench",
+                "{{workbenchId}}",
+                "travelers"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"Traveler\",\n  \"id\": \"trav_1\",\n  \"passengerTypeCode\": \"ADT\",\n  \"gender\": \"Male\",\n  \"birthDate\": \"1986-11-11\",\n  \"PersonName\": {\n    \"@type\": \"PersonNameDetail\",\n    \"Given\": \"TEST\",\n    \"Surname\": \"TRAVELER\"\n  },\n  \"Telephone\": [\n    {\n      \"@type\": \"Telephone\",\n      \"id\": \"telephone_1\",\n      \"countryAccessCode\": \"976\",\n      \"phoneNumber\": \"99112233\",\n      \"role\": \"Home\"\n    }\n  ],\n  \"Email\": [\n    {\n      \"value\": \"test.traveler@example.com\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add offer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.OfferListResponse && body.OfferListResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/airoffer/reservationworkbench/{{workbenchId}}/offers/buildfromproducts",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "airoffer",
+                "reservationworkbench",
+                "{{workbenchId}}",
+                "offers",
+                "buildfromproducts"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{{pricePayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Commit (hold)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const r = body.ReservationResponse.Reservation;",
+                  "const loc = (r.Receipt || []).map(x => x.Confirmation && x.Confirmation.Locator).find(l => l && l.source === \"1G\");",
+                  "pm.test(\"record locator\", () => pm.expect(loc && loc.value).to.be.a(\"string\"));",
+                  "if (loc) { pm.collectionVariables.set(\"locator\", loc.value); console.log(\"locator\", loc.value); }",
+                  "const docs = (r.Receipt || []).flatMap(x => x.Document || []).map(d => d.Number).filter(Boolean);",
+                  "if (docs.length) { pm.collectionVariables.set(\"ticketNumber\", docs[0]); console.log(\"tickets\", docs.join(\", \")); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/reservation/reservations/{{workbenchId}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "reservation",
+                "reservations",
+                "{{workbenchId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"ReservationQueryCommitReservation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Booking.Get",
+      "item": [
+        {
+          "name": "Retrieve",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const r = body.ReservationResponse.Reservation;",
+                  "const loc = (r.Receipt || []).map(x => x.Confirmation && x.Confirmation.Locator).find(l => l && l.source === \"1G\");",
+                  "pm.test(\"record locator\", () => pm.expect(loc && loc.value).to.be.a(\"string\"));",
+                  "if (loc) { pm.collectionVariables.set(\"locator\", loc.value); console.log(\"locator\", loc.value); }",
+                  "const docs = (r.Receipt || []).flatMap(x => x.Document || []).map(d => d.Number).filter(Boolean);",
+                  "if (docs.length) { pm.collectionVariables.set(\"ticketNumber\", docs[0]); console.log(\"tickets\", docs.join(\", \")); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/reservation/reservations/{{locator}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "reservation",
+                "reservations",
+                "{{locator}}"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Booking.Issue (runIssue=true)",
+      "item": [
+        {
+          "name": "Workbench from locator",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"runIssue\") !== \"true\") {",
+                  "    console.log(\"skipped: set runIssue=true to run\");",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const id = body.ReservationResponse.Reservation.Identifier.value;",
+                  "pm.test(\"workbench opened\", () => pm.expect(id).to.be.a(\"string\"));",
+                  "pm.collectionVariables.set(\"workbenchId\", id);",
+                  "",
+                  "const o = body.ReservationResponse.Reservation.Offer[0];",
+                  "pm.collectionVariables.set(\"offerRef\", o.id);",
+                  "pm.collectionVariables.set(\"offerIdentifier\", o.Identifier.value);",
+                  "pm.collectionVariables.set(\"offerTotal\", o.Price.TotalPrice);",
+                  "pm.collectionVariables.set(\"offerCurrency\", o.Price.CurrencyCode.value);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/session/reservationworkbench/buildfromlocator?Locator={{locator}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "session",
+                "reservationworkbench",
+                "buildfromlocator"
+              ],
+              "query": [
+                {
+                  "key": "Locator",
+                  "value": "{{locator}}"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Add cash form of payment",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"runIssue\") !== \"true\") {",
+                  "    console.log(\"skipped: set runIssue=true to run\");",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.FormOfPaymentResponse && body.FormOfPaymentResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"fopIdentifier\", body.FormOfPaymentResponse.FormOfPayment.Identifier.value);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/payment/reservationworkbench/{{workbenchId}}/formofpayment",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "payment",
+                "reservationworkbench",
+                "{{workbenchId}}",
+                "formofpayment"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"FormOfPaymentCash\",\n  \"id\": \"formOfPayment_1\",\n  \"FormOfPaymentRef\": \"formOfPayment_1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add payment",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"runIssue\") !== \"true\") {",
+                  "    console.log(\"skipped: set runIssue=true to run\");",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.PaymentResponse && body.PaymentResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/paymentoffer/reservationworkbench/{{workbenchId}}/payments",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "paymentoffer",
+                "reservationworkbench",
+                "{{workbenchId}}",
+                "payments"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"Payment\",\n  \"id\": \"payment_1\",\n  \"Amount\": { \"code\": \"{{offerCurrency}}\", \"minorUnit\": 2, \"currencySource\": \"Charged\", \"value\": {{offerTotal}} },\n  \"FormOfPaymentIdentifier\": { \"id\": \"formOfPayment_1\", \"FormOfPaymentRef\": \"formOfPayment_1\",\n    \"Identifier\": { \"authority\": \"Travelport\", \"value\": \"{{fopIdentifier}}\" } },\n  \"OfferIdentifier\": [ { \"id\": \"{{offerRef}}\", \"offerRef\": \"{{offerRef}}\",\n    \"Identifier\": { \"authority\": \"Travelport\", \"value\": \"{{offerIdentifier}}\" } } ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Commit (ticket)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"runIssue\") !== \"true\") {",
+                  "    console.log(\"skipped: set runIssue=true to run\");",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const r = body.ReservationResponse.Reservation;",
+                  "const loc = (r.Receipt || []).map(x => x.Confirmation && x.Confirmation.Locator).find(l => l && l.source === \"1G\");",
+                  "pm.test(\"record locator\", () => pm.expect(loc && loc.value).to.be.a(\"string\"));",
+                  "if (loc) { pm.collectionVariables.set(\"locator\", loc.value); console.log(\"locator\", loc.value); }",
+                  "const docs = (r.Receipt || []).flatMap(x => x.Document || []).map(d => d.Number).filter(Boolean);",
+                  "if (docs.length) { pm.collectionVariables.set(\"ticketNumber\", docs[0]); console.log(\"tickets\", docs.join(\", \")); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/reservation/reservations/{{workbenchId}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "reservation",
+                "reservations",
+                "{{workbenchId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"ReservationQueryCommitReservation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Tickets (runIssue=true)",
+      "item": [
+        {
+          "name": "Get ticket",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"runIssue\") !== \"true\") {",
+                  "    console.log(\"skipped: set runIssue=true to run\");",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.TicketListResponse && body.TicketListResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "pm.test(\"ticket\", () => pm.expect(body.TicketListResponse.TicketID.length).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/ticket/tickets/{{ticketNumber}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "ticket",
+                "tickets",
+                "{{ticketNumber}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Void ticket",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"runIssue\") !== \"true\") {",
+                  "    console.log(\"skipped: set runIssue=true to run\");",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/ticket/tickets/updatestatus/{{ticketNumber}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "ticket",
+                "tickets",
+                "updatestatus",
+                "{{ticketNumber}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TicketQueryUpdateTicket\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Booking.Cancel",
+      "item": [
+        {
+          "name": "Workbench from locator",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});",
+                  "",
+                  "const id = body.ReservationResponse.Reservation.Identifier.value;",
+                  "pm.test(\"workbench opened\", () => pm.expect(id).to.be.a(\"string\"));",
+                  "pm.collectionVariables.set(\"workbenchId\", id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/session/reservationworkbench/buildfromlocator?Locator={{locator}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "session",
+                "reservationworkbench",
+                "buildfromlocator"
+              ],
+              "query": [
+                {
+                  "key": "Locator",
+                  "value": "{{locator}}"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Cancel all items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/book/reservationworkbench/{{workbenchId}}/reservations/cancelitems",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "book",
+                "reservationworkbench",
+                "{{workbenchId}}",
+                "reservations",
+                "cancelitems"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"CancelRequest\",\n  \"cancelAllInd\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Commit (cancel)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 300) console.log(pm.info.requestName, pm.response.code, pm.response.text().slice(0, 600));",
+                  "pm.test(\"HTTP 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"no Travelport errors\", () => {",
+                  "    const r = body.ReservationResponse && body.ReservationResponse.Result;",
+                  "    pm.expect(r && r.Error ? r.Error.map(e => e.Message).join(\"; \") : \"\").to.equal(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{version}}/air/book/reservation/reservations/{{workbenchId}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{version}}",
+                "air",
+                "book",
+                "reservation",
+                "reservations",
+                "{{workbenchId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@type\": \"ReservationQueryCommitReservation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
