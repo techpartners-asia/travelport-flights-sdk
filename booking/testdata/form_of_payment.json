@@ -1,0 +1,12 @@
+{
+    "FormOfPaymentResponse": {
+        "@type": "FormOfPaymentResponse",
+        "FormOfPayment": {
+            "@type": "FormOfPaymentIdentifier",
+            "Identifier": {
+                "authority": "Travelport",
+                "value": "7041667d-0717-4e5f-a6ea-9bf6e6e59399"
+            }
+        }
+    }
+}

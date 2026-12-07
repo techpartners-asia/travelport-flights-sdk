@@ -1,0 +1,140 @@
+{
+    "TicketListResponse": {
+        "@type": "TicketListResponse",
+        "TicketID": [
+            {
+                "@type": "TicketSummary",
+                "numberOfTicketsIssued": 1,
+                "Identifier": {
+                    "value": "0019905446534"
+                },
+                "PersonName": {
+                    "@type": "PersonName",
+                    "Given": "TESTFIRST",
+                    "Surname": "TESTLAST"
+                },
+                "ReservationLocator": {
+                    "supplierCode": "1G",
+                    "value": "DVZ11L"
+                },
+                "FormOfPayment": [
+                    {
+                        "value": "Cash"
+                    }
+                ],
+                "TicketSegment": [
+                    {
+                        "@type": "TicketSegment",
+                        "sequence": 1,
+                        "ClassOfService": "Y",
+                        "FareBasisCode": "B0AIZNN1",
+                        "Status": "OpenForUse",
+                        "Carrier": "AA",
+                        "Number": "2833",
+                        "Departure": {
+                            "@type": "Departure",
+                            "location": "ORD",
+                            "date": "2026-01-02",
+                            "time": "08:05:00"
+                        },
+                        "Arrival": {
+                            "@type": "Arrival",
+                            "location": "DEN"
+                        },
+                        "FlightStatusCode": "OK",
+                        "TicketBaggage": {
+                            "@type": "TicketBaggage",
+                            "quantity": 0,
+                            "soldByPieceInd": true
+                        }
+                    }
+                ],
+                "TicketPrice": {
+                    "@type": "TicketPrice",
+                    "fareCalculation": "G",
+                    "fareBreakdown": "CHI AA DEN Q0.17 514.42B0AIZNN1 USD514.59END ZP ORD XF 6.90 ORD4.50",
+                    "CurrencyCode": {
+                        "decimalPlace": 2,
+                        "value": "AUD"
+                    },
+                    "Base": 790,
+                    "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TaxInfo": [
+                            {
+                                "@type": "TaxInfo",
+                                "TaxCode": "XF",
+                                "Amount": 4.5,
+                                "TaxBreakdown": [
+                                    {
+                                        "@type": "TaxBreakdown",
+                                        "AirportCode": "ORD",
+                                        "Amount": 4.5
+                                    }
+                                ]
+                            },
+                            {
+                                "@type": "TaxInfo",
+                                "TaxCode": "ZP",
+                                "Amount": 5.2,
+                                "TaxBreakdown": [
+                                    {
+                                        "@type": "TaxBreakdown",
+                                        "AirportCode": "ORD",
+                                        "Amount": 5.2
+                                    }
+                                ]
+                            }
+                        ],
+                        "Tax": [
+                            {
+                                "currencyCode": "AUD",
+                                "taxCode": "AY",
+                                "decimalPlace": 2,
+                                "value": 8.6
+                            },
+                            {
+                                "currencyCode": "AUD",
+                                "taxCode": "US",
+                                "decimalPlace": 2,
+                                "value": 59.3
+                            },
+                            {
+                                "currencyCode": "AUD",
+                                "taxCode": "ZP",
+                                "decimalPlace": 2,
+                                "value": 8
+                            },
+                            {
+                                "currencyCode": "AUD",
+                                "taxCode": "XF",
+                                "decimalPlace": 2,
+                                "value": 6.9
+                            }
+                        ]
+                    },
+                    "Total": 872.8,
+                    "FiledAmount": {
+                        "currencyCode": "USD",
+                        "decimalPlace": 2,
+                        "value": 514.59
+                    }
+                },
+                "PassengerTypeCode": "ADT",
+                "ValidatingCarrier": "001",
+                "PricingType": "Auto Priced",
+                "Restrictions": [
+                    "[NONREF/FAREDIF/CXL BY FLT TIM                                         E OR NOVALUE]"
+                ],
+                "AgencyInfo": {
+                    "ticketedDate": "2025-05-29",
+                    "name": "TEST",
+                    "ticketingPCC": "PCC",
+                    "code": "01234567",
+                    "ticketingCountry": "AU",
+                    "ticketingCity": "SYD"
+                }
+            }
+        ]
+    }
+}

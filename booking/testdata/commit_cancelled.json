@@ -1,0 +1,206 @@
+{
+    "ReservationResponse": {
+        "@type": "ReservationResponse",
+        "Reservation": {
+            "@type": "Reservation",
+            "Identifier": {
+                "authority": "Travelport",
+                "value": "93c36779-b860-4b10-99d3-9b05d77b6b8f"
+            },
+            "Traveler": [
+                {
+                    "@type": "Traveler",
+                    "birthDate": "1986-11-11",
+                    "gender": "Male",
+                    "passengerTypeCode": "ADT",
+                    "id": "travelerRefId_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "78bcf5b9-e4d3-4639-a729-f8ee77c00046"
+                    },
+                    "PersonName": {
+                        "@type": "PersonName",
+                        "Given": "TESTFIRST",
+                        "Surname": "TESTLAST"
+                    },
+                    "Telephone": [
+                        {
+                            "@type": "TelephoneDetail",
+                            "countryAccessCode": "1",
+                            "phoneNumber": "123456789",
+                            "id": "telephone_1",
+                            "cityCode": "ORD",
+                            "role": "Home"
+                        }
+                    ],
+                    "Email": [
+                        {
+                            "emailType": "TO",
+                            "value": "TravelerOne@gmail.com"
+                        }
+                    ],
+                    "TravelDocument": [
+                        {
+                            "@type": "TravelDocumentDetail",
+                            "birthDate": "1986-11-11",
+                            "Gender": "Male",
+                            "PersonName": {
+                                "@type": "PersonName",
+                                "Given": "TESTFIRST",
+                                "Surname": "TESTLAST"
+                            }
+                        },
+                        {
+                            "@type": "TravelDocumentDetail",
+                            "docNumber": "A123123",
+                            "docType": "Passport",
+                            "expireDate": "2035-08-13",
+                            "issueCountry": "US",
+                            "birthDate": "1986-11-11",
+                            "Gender": "Male",
+                            "PersonName": {
+                                "@type": "PersonName",
+                                "Given": "TESTFIRST",
+                                "Surname": "TESTLAST"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "FormOfPayment": [
+                {
+                    "@type": "FormOfPaymentCash",
+                    "id": "formOfPayment_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "4004b92e-425c-4abf-9785-c894708e9c06"
+                    }
+                }
+            ],
+            "Receipt": [
+                {
+                    "@type": "ReceiptConfirmation",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "74c1f550-9770-4f6f-8356-05af6a078073"
+                    },
+                    "Confirmation": {
+                        "@type": "ConfirmationHold",
+                        "Locator": {
+                            "source": "1G",
+                            "creationDate": "2025-08-13",
+                            "value": "CN015B"
+                        }
+                    }
+                },
+                {
+                    "@type": "ReceiptConfirmation",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "831e8b12-92a7-4048-a3b1-849f8c174471"
+                    },
+                    "Confirmation": {
+                        "@type": "ConfirmationHold",
+                        "Locator": {
+                            "source": "AA",
+                            "value": "KDOKVY"
+                        }
+                    }
+                },
+                {
+                    "@type": "ReceiptPayment",
+                    "dateTime": "2025-08-13T22:11:00Z",
+                    "id": "receipt_1",
+                    "ReceiptRef": "receipt_1",
+                    "Identifier": {
+                        "authority": "Travelport",
+                        "value": "758571d9-8ad5-4c19-8336-64b072d6b94b"
+                    },
+                    "Document": [
+                        {
+                            "@type": "DocumentTicket",
+                            "Number": "0019905386814",
+                            "TravelerIdentifierRef": {
+                                "passengerTypeCode": "ADT",
+                                "id": "travelerRefId_1",
+                                "value": "a0ed2777-bc43-4b11-b79c-2d0c8af52c99"
+                            },
+                            "Amount": {
+                                "@type": "Amount",
+                                "CurrencyCode": {
+                                    "decimalPlace": 2,
+                                    "value": "AUD"
+                                },
+                                "Base": 1030,
+                                "Taxes": {
+                                    "@type": "TaxesDetail",
+                                    "TotalTaxes": 101.1,
+                                    "TaxInfo": [
+                                        {
+                                            "@type": "TaxInfo",
+                                            "TaxCode": "XF",
+                                            "Amount": 4.5,
+                                            "TaxBreakdown": [
+                                                {
+                                                    "@type": "TaxBreakdown",
+                                                    "AirportCode": "ORD",
+                                                    "Amount": 4.5
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "@type": "TaxInfo",
+                                            "TaxCode": "ZP",
+                                            "Amount": 5.2,
+                                            "TaxBreakdown": [
+                                                {
+                                                    "@type": "TaxBreakdown",
+                                                    "AirportCode": "ORD",
+                                                    "Amount": 5.2
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "Tax": [
+                                        {
+                                            "taxCode": "AY",
+                                            "value": 8.7
+                                        },
+                                        {
+                                            "taxCode": "US",
+                                            "value": 77.3
+                                        },
+                                        {
+                                            "taxCode": "XF",
+                                            "value": 7
+                                        },
+                                        {
+                                            "taxCode": "ZP",
+                                            "value": 8.1
+                                        }
+                                    ]
+                                },
+                                "Total": 1131.1
+                            },
+                            "IssuingPCC": "PCC",
+                            "FiledAmount": {
+                                "currencyCode": "USD",
+                                "decimalPlace": 2,
+                                "value": 663.43
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "Result": {
+            "@type": "Result",
+            "Warning": [
+                {
+                    "@type": "WarningDetail",
+                    "SourceDescription": "ITIN CHANGE - FILED FARES CANCELLED"
+                }
+            ]
+        }
+    }
+}

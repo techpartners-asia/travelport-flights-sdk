@@ -1,0 +1,3714 @@
+{
+ "CatalogProductOfferingsResponse": {
+  "@type": "CatalogProductOfferingsResponse",
+  "transactionId": "c45a582777cf68a1c1febafbc0b5117c",
+  "CatalogProductOfferings": {
+   "@type": "CatalogProductOfferings",
+   "CatalogProductOffering": [
+    {
+     "@type": "CatalogProductOffering",
+     "sequence": 1,
+     "id": "o1",
+     "Departure": "SYD",
+     "Arrival": "MEL",
+     "Brand": [
+      {
+       "@type": "BrandID",
+       "BrandRef": "b0"
+      },
+      {
+       "@type": "BrandID",
+       "BrandRef": "b1"
+      }
+     ],
+     "ProductBrandOptions": [
+      {
+       "@type": "ProductBrandOptions",
+       "flightRefs": [
+        "s4",
+        "s5"
+       ],
+       "ProductBrandOffering": [
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b0"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p0"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T0"
+         },
+         "CombinabilityCode": [
+          "j1"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 368.54,
+          "TotalTaxes": 156.4,
+          "TotalFees": 0,
+          "TotalPrice": 524.94,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 368.54,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 156.4,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 47.72
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 524.94
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p2"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T1"
+         },
+         "CombinabilityCode": [
+          "j2"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1443.79,
+          "TotalTaxes": 263.93,
+          "TotalFees": 0,
+          "TotalPrice": 1707.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1443.79,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 263.93,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.25
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1707.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p4"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T2"
+         },
+         "CombinabilityCode": [
+          "j3"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1448.34,
+          "TotalTaxes": 264.38,
+          "TotalFees": 0,
+          "TotalPrice": 1712.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1448.34,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 264.38,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.7
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1712.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p6"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T3"
+         },
+         "CombinabilityCode": [
+          "j4"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1448.34,
+          "TotalTaxes": 264.38,
+          "TotalFees": 0,
+          "TotalPrice": 1712.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1448.34,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 264.38,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.7
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1712.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        }
+       ]
+      },
+      {
+       "@type": "ProductBrandOptions",
+       "flightRefs": [
+        "s8",
+        "s9"
+       ],
+       "ProductBrandOffering": [
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b0"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p1"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T0"
+         },
+         "CombinabilityCode": [
+          "j1"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 368.54,
+          "TotalTaxes": 156.4,
+          "TotalFees": 0,
+          "TotalPrice": 524.94,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 368.54,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 156.4,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 47.72
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 524.94
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p3"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T1"
+         },
+         "CombinabilityCode": [
+          "j2"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1443.79,
+          "TotalTaxes": 263.93,
+          "TotalFees": 0,
+          "TotalPrice": 1707.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1443.79,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 263.93,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.25
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1707.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p5"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T2"
+         },
+         "CombinabilityCode": [
+          "j3"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1448.34,
+          "TotalTaxes": 264.38,
+          "TotalFees": 0,
+          "TotalPrice": 1712.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1448.34,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 264.38,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.7
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1712.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p7"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T3"
+         },
+         "CombinabilityCode": [
+          "j4"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1448.34,
+          "TotalTaxes": 264.38,
+          "TotalFees": 0,
+          "TotalPrice": 1712.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1448.34,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 264.38,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.7
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1712.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "CatalogProductOffering",
+     "sequence": 2,
+     "id": "o2",
+     "Departure": "MEL",
+     "Arrival": "SYD",
+     "Brand": [
+      {
+       "@type": "BrandID",
+       "BrandRef": "b0"
+      },
+      {
+       "@type": "BrandID",
+       "BrandRef": "b1"
+      }
+     ],
+     "ProductBrandOptions": [
+      {
+       "@type": "ProductBrandOptions",
+       "flightRefs": [
+        "s24"
+       ],
+       "ProductBrandOffering": [
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b0"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p8"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T4"
+         },
+         "CombinabilityCode": [
+          "j1"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 368.54,
+          "TotalTaxes": 156.4,
+          "TotalFees": 0,
+          "TotalPrice": 524.94,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 368.54,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 156.4,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 47.72
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 524.94
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p22"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T5"
+         },
+         "CombinabilityCode": [
+          "j2"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1443.79,
+          "TotalTaxes": 263.93,
+          "TotalFees": 0,
+          "TotalPrice": 1707.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1443.79,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 263.93,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.25
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1707.72
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        }
+       ]
+      },
+      {
+       "@type": "ProductBrandOptions",
+       "flightRefs": [
+        "s25"
+       ],
+       "ProductBrandOffering": [
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b0"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p9"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T4"
+         },
+         "CombinabilityCode": [
+          "j1"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 368.54,
+          "TotalTaxes": 156.4,
+          "TotalFees": 0,
+          "TotalPrice": 524.94,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 368.54,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 156.4,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 47.72
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 524.94
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p35"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T7"
+         },
+         "CombinabilityCode": [
+          "j4"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1448.34,
+          "TotalTaxes": 264.38,
+          "TotalFees": 0,
+          "TotalPrice": 1712.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1448.34,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 264.38,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.7
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1712.72
+            },
+            "Surcharges": {
+             "@type": "SurchargesDetail",
+             "approximateInd": true,
+             "TotalSurcharges": 4.55,
+             "Surcharge": [
+              {
+               "currencyCode": "AUD",
+               "purpose": "Other",
+               "decimalPlace": 2,
+               "value": 4.55
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        }
+       ]
+      },
+      {
+       "@type": "ProductBrandOptions",
+       "flightRefs": [
+        "s26"
+       ],
+       "ProductBrandOffering": [
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b0"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p10"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T4"
+         },
+         "CombinabilityCode": [
+          "j1"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 368.54,
+          "TotalTaxes": 156.4,
+          "TotalFees": 0,
+          "TotalPrice": 524.94,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 368.54,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 156.4,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 47.72
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 524.94
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        },
+        {
+         "@type": "ProductBrandOffering",
+         "Brand": {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+         },
+         "Product": [
+          {
+           "@type": "ProductID",
+           "productRef": "p31"
+          }
+         ],
+         "TermsAndConditions": {
+          "@type": "TermsAndConditionsID",
+          "termsAndConditionsRef": "T6"
+         },
+         "CombinabilityCode": [
+          "j3"
+         ],
+         "BestCombinablePrice": {
+          "@type": "BestCombinablePriceDetail",
+          "CurrencyCode": {
+           "decimalPlace": 2,
+           "value": "AUD"
+          },
+          "Base": 1448.34,
+          "TotalTaxes": 264.38,
+          "TotalFees": 0,
+          "TotalPrice": 1712.72,
+          "PriceBreakdown": [
+           {
+            "@type": "PriceBreakdownAir",
+            "quantity": 1,
+            "requestedPassengerType": "ADT",
+            "Amount": {
+             "@type": "Amount",
+             "CurrencyCode": {
+              "decimalPlace": 2,
+              "value": "AUD"
+             },
+             "Base": 1448.34,
+             "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 264.38,
+              "Tax": [
+               {
+                "taxCode": "QR",
+                "value": 47.08
+               },
+               {
+                "taxCode": "UO",
+                "value": 155.7
+               },
+               {
+                "taxCode": "WG",
+                "value": 27.1
+               },
+               {
+                "taxCode": "YR",
+                "value": 34.5
+               }
+              ]
+             },
+             "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+             },
+             "Total": 1712.72
+            },
+            "Surcharges": {
+             "@type": "SurchargesDetail",
+             "approximateInd": true,
+             "TotalSurcharges": 4.55,
+             "Surcharge": [
+              {
+               "currencyCode": "AUD",
+               "purpose": "Other",
+               "decimalPlace": 2,
+               "value": 4.55
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "ContentSource": "GDS"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "Result": {
+   "@type": "Result"
+  },
+  "ReferenceList": [
+   {
+    "@type": "ReferenceListFlight",
+    "Flight": [
+     {
+      "@type": "FlightDetail",
+      "distance": 456,
+      "duration": "PT1H25M",
+      "carrier": "QF",
+      "number": "422",
+      "equipment": "32Q",
+      "id": "s24",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "terminal": "1",
+       "location": "MEL",
+       "date": "2026-01-10",
+       "time": "09:00:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "terminal": "3",
+       "location": "SYD",
+       "date": "2026-01-10",
+       "time": "10:25:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     },
+     {
+      "@type": "FlightDetail",
+      "distance": 456,
+      "duration": "PT1H25M",
+      "carrier": "QF",
+      "number": "432",
+      "equipment": "32Q",
+      "id": "s25",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "terminal": "1",
+       "location": "MEL",
+       "date": "2026-01-10",
+       "time": "10:00:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "terminal": "3",
+       "location": "SYD",
+       "date": "2026-01-10",
+       "time": "11:25:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     },
+     {
+      "@type": "FlightDetail",
+      "distance": 456,
+      "duration": "PT1H25M",
+      "carrier": "QF",
+      "number": "436",
+      "equipment": "73H",
+      "id": "s26",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "terminal": "1",
+       "location": "MEL",
+       "date": "2026-01-10",
+       "time": "11:05:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "terminal": "3",
+       "location": "SYD",
+       "date": "2026-01-10",
+       "time": "12:30:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     },
+     {
+      "@type": "FlightDetail",
+      "distance": 569,
+      "duration": "PT1H50M",
+      "carrier": "QF",
+      "number": "1551",
+      "operatingCarrierName": "QANTASLINK - NATIONAL JET SYSTEMS",
+      "equipment": "223",
+      "id": "s4",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "terminal": "3",
+       "location": "SYD",
+       "date": "2026-01-03",
+       "time": "10:00:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "location": "LST",
+       "date": "2026-01-03",
+       "time": "11:50:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     },
+     {
+      "@type": "FlightDetail",
+      "distance": 288,
+      "duration": "PT1H20M",
+      "carrier": "QF",
+      "number": "2092",
+      "operatingCarrierName": "SUNSTATE ON BEHALF OF EASTERN",
+      "equipment": "DH4",
+      "id": "s5",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "location": "LST",
+       "date": "2026-01-03",
+       "time": "14:15:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "terminal": "1",
+       "location": "MEL",
+       "date": "2026-01-03",
+       "time": "15:35:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     },
+     {
+      "@type": "FlightDetail",
+      "distance": 569,
+      "duration": "PT1H50M",
+      "carrier": "QF",
+      "number": "1551",
+      "operatingCarrierName": "QANTASLINK - NATIONAL JET SYSTEMS",
+      "equipment": "223",
+      "id": "s8",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "terminal": "3",
+       "location": "SYD",
+       "date": "2026-01-03",
+       "time": "10:00:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "location": "LST",
+       "date": "2026-01-03",
+       "time": "11:50:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     },
+     {
+      "@type": "FlightDetail",
+      "distance": 288,
+      "duration": "PT1H10M",
+      "carrier": "QF",
+      "number": "1981",
+      "operatingCarrierName": "ALLIANCE AIRLINES",
+      "equipment": "E90",
+      "id": "s9",
+      "Departure": {
+       "@type": "DepartureDetail",
+       "location": "LST",
+       "date": "2026-01-03",
+       "time": "16:00:00"
+      },
+      "Arrival": {
+       "@type": "ArrivalDetail",
+       "terminal": "1",
+       "location": "MEL",
+       "date": "2026-01-03",
+       "time": "17:10:00"
+      },
+      "AvailabilitySourceCode": "Q"
+     }
+    ]
+   },
+   {
+    "@type": "ReferenceListProduct",
+    "Product": [
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT5H35M",
+      "id": "p0",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT2H25M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s4"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s5"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "O",
+          "cabin": "Economy",
+          "fareBasisCode": "ODQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ERS",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b0"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT7H10M",
+      "id": "p1",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT4H10M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s8"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s9"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "O",
+          "cabin": "Economy",
+          "fareBasisCode": "ODQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ERS",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b0"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT5H35M",
+      "id": "p2",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT2H25M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s4"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s5"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT7H10M",
+      "id": "p3",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT4H10M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s8"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s9"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT5H35M",
+      "id": "p4",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT2H25M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s4"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s5"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT7H10M",
+      "id": "p5",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT4H10M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s8"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s9"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT5H35M",
+      "id": "p6",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT2H25M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s4"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s5"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT7H10M",
+      "id": "p7",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "connectionDuration": "PT4H10M",
+        "boundFlightsInd": true,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s8"
+        }
+       },
+       {
+        "@type": "FlightSegment",
+        "sequence": 2,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s9"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1,
+           2
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFQW",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT1H25M",
+      "id": "p8",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s24"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1
+          ],
+          "classOfService": "E",
+          "cabin": "Economy",
+          "fareBasisCode": "ESQ7W",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ERS",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b0"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT1H25M",
+      "id": "p9",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s25"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1
+          ],
+          "classOfService": "E",
+          "cabin": "Economy",
+          "fareBasisCode": "ESQ7W",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ERS",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b0"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT1H25M",
+      "id": "p10",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s26"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1
+          ],
+          "classOfService": "E",
+          "cabin": "Economy",
+          "fareBasisCode": "ESQ7W",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ERS",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b0"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT1H25M",
+      "id": "p22",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s24"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFA3W",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT1H25M",
+      "id": "p31",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s26"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFA3W",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ProductAir",
+      "totalDuration": "PT1H25M",
+      "id": "p35",
+      "Quantity": 9,
+      "FlightSegment": [
+       {
+        "@type": "FlightSegment",
+        "sequence": 1,
+        "Flight": {
+         "@type": "FlightID",
+         "FlightRef": "s25"
+        }
+       }
+      ],
+      "PassengerFlight": [
+       {
+        "@type": "PassengerFlight",
+        "passengerQuantity": 1,
+        "passengerTypeCode": "ADT",
+        "FlightProduct": [
+         {
+          "@type": "FlightProduct",
+          "segmentSequence": [
+           1
+          ],
+          "classOfService": "K",
+          "cabin": "Economy",
+          "fareBasisCode": "KFA3W",
+          "fareType": "PublicFare",
+          "fareTypeCode": "ER",
+          "Brand": {
+           "@type": "BrandID",
+           "BrandRef": "b1"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "@type": "ReferenceListBrand",
+    "Brand": [
+     {
+      "@type": "Brand",
+      "name": "Red Edeal",
+      "tier": 1,
+      "shelfNumbers": [],
+      "code": "EDEAL",
+      "id": "b0",
+      "Identifier": {
+       "value": "1958635"
+      },
+      "BrandAttribute": [
+       {
+        "@type": "BrandAttribute",
+        "classification": "SeatAssignment",
+        "inclusion": "Chargeable",
+        "groupCode": "BF",
+        "subGroupCode": "SE",
+        "subCode": "05Z"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "Refund",
+        "inclusion": "Not Offered",
+        "groupCode": "BF",
+        "subGroupCode": "VR",
+        "subCode": "06L"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "Rebooking",
+        "inclusion": "Chargeable",
+        "groupCode": "BF",
+        "subGroupCode": "VC",
+        "subCode": "06I"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "Meals",
+        "inclusion": "Included",
+        "groupCode": "ML",
+        "subGroupCode": "DR",
+        "subCode": "0AX"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "CheckedBag",
+        "inclusion": "Included",
+        "groupCode": "BG",
+        "subCode": "0CC"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "CarryOn",
+        "inclusion": "Included",
+        "groupCode": "BG",
+        "subGroupCode": "CY",
+        "subCode": "0L5"
+       }
+      ],
+      "AdditionalBrandAttribute": [
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "TS",
+        "subGroupCode": "PO",
+        "subCode": "03P",
+        "Classification": "Priority CheckIn",
+        "Inclusion": "Not Offered"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "BF",
+        "subGroupCode": "FR",
+        "subCode": "057",
+        "Classification": "Mileage Accrual",
+        "Inclusion": "Included"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "IE",
+        "subCode": "0B1",
+        "Classification": "In Flight Entertainment",
+        "Inclusion": "Included"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "UP",
+        "subCode": "0BJ",
+        "Classification": "Upgrade",
+        "Inclusion": "Chargeable"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "LG",
+        "subCode": "0BX",
+        "Classification": "Lounge Access",
+        "Inclusion": "Not Offered"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "TS",
+        "subGroupCode": "PR",
+        "subCode": "0G6",
+        "Classification": "Priority Boarding",
+        "Inclusion": "Not Offered"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "TS",
+        "subGroupCode": "PY",
+        "subCode": "0LF",
+        "Classification": "Priority Baggage",
+        "Inclusion": "Not Offered"
+       }
+      ],
+      "ImageURL": [
+       "https://cdn.travelport.com/qantas/QF_general_large_65595.jpg"
+      ]
+     },
+     {
+      "@type": "Brand",
+      "name": "Economy Flex",
+      "tier": 2,
+      "shelfNumbers": [],
+      "code": "FLEX",
+      "id": "b1",
+      "Identifier": {
+       "value": "1958634"
+      },
+      "BrandAttribute": [
+       {
+        "@type": "BrandAttribute",
+        "classification": "SeatAssignment",
+        "inclusion": "Chargeable",
+        "groupCode": "BF",
+        "subGroupCode": "SE",
+        "subCode": "05Z"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "Refund",
+        "inclusion": "Chargeable",
+        "groupCode": "BF",
+        "subGroupCode": "VR",
+        "subCode": "06K"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "Rebooking",
+        "inclusion": "Included",
+        "groupCode": "BF",
+        "subGroupCode": "VC",
+        "subCode": "06I"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "Meals",
+        "inclusion": "Included",
+        "groupCode": "ML",
+        "subGroupCode": "DR",
+        "subCode": "0AX"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "CheckedBag",
+        "inclusion": "Included",
+        "groupCode": "BG",
+        "subCode": "0CC"
+       },
+       {
+        "@type": "BrandAttribute",
+        "classification": "CarryOn",
+        "inclusion": "Included",
+        "groupCode": "BG",
+        "subGroupCode": "CY",
+        "subCode": "0L5"
+       }
+      ],
+      "AdditionalBrandAttribute": [
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "TS",
+        "subGroupCode": "PO",
+        "subCode": "03P",
+        "Classification": "Priority CheckIn",
+        "Inclusion": "Not Offered"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "BF",
+        "subGroupCode": "FR",
+        "subCode": "057",
+        "Classification": "Mileage Accrual",
+        "Inclusion": "Included"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "IE",
+        "subCode": "0B1",
+        "Classification": "In Flight Entertainment",
+        "Inclusion": "Included"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "UP",
+        "subCode": "0BJ",
+        "Classification": "Upgrade",
+        "Inclusion": "Chargeable"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "LG",
+        "subCode": "0BX",
+        "Classification": "Lounge Access",
+        "Inclusion": "Not Offered"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "TS",
+        "subGroupCode": "PR",
+        "subCode": "0G6",
+        "Classification": "Priority Boarding",
+        "Inclusion": "Not Offered"
+       },
+       {
+        "@type": "AdditionalBrandAttribute",
+        "groupCode": "TS",
+        "subGroupCode": "PY",
+        "subCode": "0LF",
+        "Classification": "Priority Baggage",
+        "Inclusion": "Not Offered"
+       }
+      ],
+      "ImageURL": [
+       "https://cdn.travelport.com/qantas/QF_general_large_65595.jpg"
+      ]
+     }
+    ]
+   },
+   {
+    "@type": "ReferenceListTermsAndConditions",
+    "TermsAndConditions": [
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T0",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p0",
+         "p1"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p0",
+         "p1"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p0",
+         "p1"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p0",
+         "p1"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p0",
+         "p1"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Change": [
+         {
+          "@type": "ChangePermitted",
+          "penaltyTypes": [
+           "BeforeDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyAmount",
+            "Amount": {
+             "code": "AUD",
+             "minorUnit": 2,
+             "value": 110
+            }
+           }
+          ]
+         }
+        ],
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "NoShow"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         },
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "Anytime"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T1",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p2",
+         "p3"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p2",
+         "p3"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p2",
+         "p3"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p2",
+         "p3"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p2",
+         "p3"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "AfterDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T2",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p4",
+         "p5"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p4",
+         "p5"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p4",
+         "p5"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p4",
+         "p5"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p4",
+         "p5"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "AfterDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T3",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p6",
+         "p7"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p6",
+         "p7"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p6",
+         "p7"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p6",
+         "p7"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         2
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p6",
+         "p7"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1,
+         2
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "AfterDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T4",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p8",
+         "p9",
+         "p10",
+         "p11",
+         "p12",
+         "p13",
+         "p14",
+         "p15",
+         "p16",
+         "p17",
+         "p18",
+         "p19",
+         "p20",
+         "p21"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p8",
+         "p9",
+         "p10",
+         "p11",
+         "p12",
+         "p13",
+         "p14",
+         "p15",
+         "p16",
+         "p17",
+         "p18",
+         "p19",
+         "p20",
+         "p21"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p8",
+         "p9",
+         "p10",
+         "p11",
+         "p12",
+         "p13",
+         "p14",
+         "p15",
+         "p16",
+         "p17",
+         "p18",
+         "p19",
+         "p20",
+         "p21"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p8",
+         "p9",
+         "p10",
+         "p11",
+         "p12",
+         "p13",
+         "p14",
+         "p15",
+         "p16",
+         "p17",
+         "p18",
+         "p19",
+         "p20",
+         "p21"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Change": [
+         {
+          "@type": "ChangePermitted",
+          "penaltyTypes": [
+           "BeforeDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyAmount",
+            "Amount": {
+             "code": "AUD",
+             "minorUnit": 2,
+             "value": 110
+            }
+           }
+          ]
+         }
+        ],
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "NoShow"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         },
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "Anytime"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T5",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p22",
+         "p23",
+         "p24",
+         "p25",
+         "p26",
+         "p27",
+         "p28",
+         "p29",
+         "p30"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p22",
+         "p23",
+         "p24",
+         "p25",
+         "p26",
+         "p27",
+         "p28",
+         "p29",
+         "p30"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p22",
+         "p23",
+         "p24",
+         "p25",
+         "p26",
+         "p27",
+         "p28",
+         "p29",
+         "p30"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p22",
+         "p23",
+         "p24",
+         "p25",
+         "p26",
+         "p27",
+         "p28",
+         "p29",
+         "p30"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "AfterDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T6",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p31",
+         "p32",
+         "p33",
+         "p34"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p31",
+         "p32",
+         "p33",
+         "p34"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p31",
+         "p32",
+         "p33",
+         "p34"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p31",
+         "p32",
+         "p33",
+         "p34"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "AfterDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "TermsAndConditionsAir",
+      "id": "T7",
+      "BaggageAllowance": [
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "FirstCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p35"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO50LB/23KG AND UPTO55LI/140LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "SecondCheckedBag",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p35"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 1,
+          "includedInOfferPrice": "No",
+          "soldByPieceInd": true,
+          "Text": "BAGGAGE CHARGES DATA NOT AVAILABLE"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "1P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "CarryOn",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p35"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem",
+          "quantity": 2,
+          "includedInOfferPrice": "Yes",
+          "soldByPieceInd": true,
+          "BaggageFee": {
+           "code": "AUD",
+           "approximateInd": true,
+           "value": 0
+          },
+          "Text": "UPTO15LB/7KG AND UPTO41LI/105LCM"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ],
+        "Text": [
+         "2P"
+        ]
+       },
+       {
+        "@type": "BaggageAllowanceDetail",
+        "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/QF",
+        "passengerTypeCodes": [
+         "ADT"
+        ],
+        "baggageType": "BaggageEmbargo",
+        "validatingAirlineCode": "QF",
+        "ProductRef": [
+         "p35"
+        ],
+        "BaggageItem": [
+         {
+          "@type": "BaggageItem"
+         }
+        ],
+        "SegmentSequenceList": [
+         1
+        ]
+       }
+      ],
+      "ValidatingAirline": [
+       {
+        "@type": "ValidatingAirline",
+        "ValidatingAirline": "QF"
+       }
+      ],
+      "PaymentTimeLimit": "2025-12-04T23:59:00Z",
+      "Penalties": [
+       {
+        "@type": "Penalties",
+        "Cancel": [
+         {
+          "@type": "CancelPermitted",
+          "penaltyTypes": [
+           "AfterDeparture"
+          ],
+          "PenaltyAppliesTo": "PerTicket",
+          "Penalty": [
+           {
+            "@type": "PenaltyPercent",
+            "Percent": 100
+           }
+          ]
+         }
+        ],
+        "PassengerTypeCodes": [
+         "ADT"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

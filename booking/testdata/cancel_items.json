@@ -1,0 +1,12 @@
+{
+    "ReservationResponse": {
+        "@type": "ReservationResponse",
+        "Reservation": {
+            "@type": "Reservation",
+            "Identifier": {
+                "value": "88592063-73d4-4857-a15e-18bea217c7e4",
+                "authority": "Travelport"
+            }
+        }
+    }
+}
