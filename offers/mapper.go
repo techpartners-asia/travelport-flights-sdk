@@ -41,14 +41,14 @@ type journey []dto.ProductBrandOffering
 // back as its own CatalogProductOffering; offerings of different legs that
 // share a CombinabilityCode combine into one journey, priced at the first
 // leg's BestCombinablePrice.
-func mapSearch(resp *dto.CatalogProductOfferingsResponse, legCount int, pax itinerary.Passengers, maxOffers int) []Offer {
+func mapSearch(resp *dto.CatalogProductOfferingsResponse, legCount int, who itinerary.Itinerary, maxOffers int) []Offer {
 	if resp == nil || resp.CatalogProductOfferings == nil {
 		return nil
 	}
 	r := newRefs(resp.ReferenceList)
 	var out []Offer
 	for _, j := range journeys(resp.CatalogProductOfferings.CatalogProductOffering, legCount, maxOffers) {
-		if o, ok := mapOffer(j, r, pax); ok {
+		if o, ok := mapOffer(j, r, who); ok {
 			out = append(out, o)
 		}
 	}
@@ -151,13 +151,14 @@ func combine(out []journey, perLeg [][]dto.ProductBrandOffering, maxOffers int) 
 	return out
 }
 
-func mapOffer(j journey, r refs, pax itinerary.Passengers) (Offer, bool) {
+// mapOffer prices one journey for the travellers of who, which has no legs yet.
+func mapOffer(j journey, r refs, who itinerary.Itinerary) (Offer, bool) {
 	price := j[0].BestCombinablePrice
 	if price == nil {
 		return Offer{}, false
 	}
 	o := Offer{
-		Itinerary: itinerary.Itinerary{Passengers: pax},
+		Itinerary: who,
 		Price:     mapPrice(price.CurrencyCode, price.Base, price.TotalTaxes, price.TotalFees, price.TotalPrice, price.PriceBreakdown),
 	}
 	ids := make([]string, 0, len(j))

@@ -104,6 +104,24 @@ func TestHoldBuildsAndCommitsAWorkbench(t *testing.T) {
 	}
 }
 
+// The child turns 9 the day after departure, so 8 is the age that counts, not
+// the one the offer was searched with.
+func TestHoldBooksChildrenAtTheirAgeOnDeparture(t *testing.T) {
+	srv := holdServer(t)
+	o := offer()
+	o.Passengers.Children, o.ChildAges = 1, []int{5}
+	child := traveler()
+	child.Type, child.BirthDate = itinerary.Child, time.Date(2017, 1, 3, 0, 0, 0, 0, time.UTC)
+
+	req := booking.HoldRequest{Offer: o, Travelers: []booking.Traveler{traveler(), child}}
+	if _, err := booking.NewService(srv.Client()).Hold(context.Background(), req); err != nil {
+		t.Fatal(err)
+	}
+	if body := srv.Calls()[3].Body; !strings.Contains(body, `"age":8,"passengerTypeCode":"CNN"`) {
+		t.Errorf("offer request %s lacks the child's age", body)
+	}
+}
+
 func TestHoldDiscardsTheWorkbenchOnFailure(t *testing.T) {
 	srv := travelporttest.New(t)
 	srv.HandleFile(http.MethodPost, sessionPath, "testdata/workbench.json")

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
@@ -181,5 +182,95 @@ func TestServerErrorIsTyped(t *testing.T) {
 	_, err := offers.NewService(srv.Client()).Search(context.Background(), roundTrip())
 	if !errors.Is(err, apierr.ErrServer) || !strings.Contains(err.Error(), "bad gateway") {
 		t.Fatalf("err = %v, want ErrServer with the body", err)
+	}
+}
+
+// sentPassengers are the criteria of a search or price request as
+// "type x number @ age".
+func sentPassengers(t *testing.T, body string) string {
+	t.Helper()
+	type criteria []struct {
+		Number, Age       int
+		PassengerTypeCode string
+	}
+	var sent struct {
+		Search struct{ PassengerCriteria criteria } `json:"CatalogProductOfferingsRequest"`
+		Price  struct{ PassengerCriteria criteria } `json:"BuildFromProductsRequest"`
+	}
+	if err := json.Unmarshal([]byte(body), &sent); err != nil {
+		t.Fatal(err)
+	}
+	var out []string
+	for _, p := range append(sent.Search.PassengerCriteria, sent.Price.PassengerCriteria...) {
+		out = append(out, fmt.Sprintf("%sx%d@%d", p.PassengerTypeCode, p.Number, p.Age))
+	}
+	return strings.Join(out, " ")
+}
+
+func TestChildrenAreSentWithAnAge(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		ages []int
+		want string
+	}{
+		{"ages unknown", nil, "ADTx2@0 CNNx3@8 INFx1@0"},
+		{"one criteria per age", []int{10, 4, 10}, "ADTx2@0 CNNx1@4 CNNx2@10 INFx1@0"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			srv := travelporttest.New(t)
+			srv.HandleFile(http.MethodPost, searchURL, "testdata/search_roundtrip.json")
+			srv.HandleFile(http.MethodPost, priceURL, "testdata/price.json")
+			svc := offers.NewService(srv.Client())
+			q := roundTrip()
+			q.Passengers, q.ChildAges = itinerary.Passengers{Adults: 2, Children: 3, Infants: 1}, tc.ages
+			found, err := svc.Search(context.Background(), q)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.Price(context.Background(), found[0]); err != nil {
+				t.Fatal(err)
+			}
+			for i, c := range srv.Calls() {
+				if got := sentPassengers(t, c.Body); got != tc.want {
+					t.Errorf("call %d sent %s, want %s", i, got, tc.want)
+				}
+			}
+		})
+	}
+}
+
+func TestSearchRejectsBadChildAges(t *testing.T) {
+	srv := travelporttest.New(t)
+	for _, ages := range [][]int{{8}, {8, 0}, {8, 18}} {
+		q := roundTrip()
+		q.Passengers, q.ChildAges = itinerary.Passengers{Adults: 1, Children: 2}, ages
+		_, err := offers.NewService(srv.Client()).Search(context.Background(), q)
+		if !errors.Is(err, apierr.ErrValidation) || !strings.Contains(err.Error(), "ChildAges") {
+			t.Errorf("ages %v: err = %v, want a ChildAges validation error", ages, err)
+		}
+	}
+	if len(srv.Calls()) != 0 {
+		t.Error("a rejected query reached Travelport")
+	}
+}
+
+func TestRefundForIgnoresRulesAfterDeparture(t *testing.T) {
+	whole := func(when ...string) offers.Penalty { return offers.Penalty{Permitted: true, Percent: 100, When: when} }
+	fee := offers.Penalty{Permitted: true, Percent: 20, When: []string{"BeforeDeparture"}}
+	for _, tc := range []struct {
+		name   string
+		cancel []offers.Penalty
+		want   offers.Refundability
+	}{
+		{"fee before, whole fare after", []offers.Penalty{fee, whole("AfterDeparture"), whole("NoShow")}, offers.Refundable},
+		{"nothing stated for before", []offers.Penalty{whole("AfterDeparture")}, offers.RefundUnknown},
+		{"whole fare anytime", []offers.Penalty{fee, whole("Anytime")}, offers.NonRefundable},
+		{"whole fare before and after", []offers.Penalty{whole("AfterDeparture", "BeforeDeparture")}, offers.NonRefundable},
+		{"no timing means always", []offers.Penalty{whole()}, offers.NonRefundable},
+	} {
+		p := offers.PricedOffer{Penalties: []offers.Penalties{{Cancel: tc.cancel}}}
+		if got := p.RefundFor(itinerary.Adult); got != tc.want {
+			t.Errorf("%s: refund = %v, want %v", tc.name, got, tc.want)
+		}
 	}
 }

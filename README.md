@@ -25,6 +25,7 @@ found, _ := client.Offers.Search(ctx, offers.SearchQuery{
     Routes:     []offers.Route{{From: "ULN", To: "ICN", Date: day}},
     Passengers: itinerary.Passengers{Adults: 1},
 })
+// With Children, set ChildAges too: left empty, every child is priced at age 8.
 priced, _ := client.Offers.Price(ctx, found[0])        // live inventory + fare rules
 held, _ := client.Booking.Hold(ctx, booking.HoldRequest{Offer: priced.Offer, Travelers: travelers})
 ticketed, _ := client.Booking.Issue(ctx, held.Locator) // agency cash payment
