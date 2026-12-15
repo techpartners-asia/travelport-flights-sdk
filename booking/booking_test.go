@@ -202,6 +202,23 @@ func TestIssueRejectsCommitWithoutTicket(t *testing.T) {
 	}
 }
 
+// A refused issue leaves its form of payment on the booking: the next one pays
+// with it, because the host refuses to add it twice.
+func TestIssueReusesTheFormOfPaymentOfARefusedIssue(t *testing.T) {
+	srv := travelporttest.New(t)
+	srv.HandleFile(http.MethodPost, fromLocator, "testdata/workbench_after_refused_issue.json")
+	srv.HandleFile(http.MethodPost, "/payments", "testdata/payment.json")
+	srv.HandleFile(http.MethodPost, commitSuffix+locatorWB, "testdata/commit_ticketed.json")
+
+	if _, err := booking.NewService(srv.Client()).Issue(context.Background(), locator); err != nil {
+		t.Fatal(err)
+	}
+	calls := srv.Calls()
+	if len(calls) != 3 || !strings.Contains(calls[1].Body, `"e0e953d5-8afd-4e75-859f-d54f355b3d42"`) {
+		t.Fatalf("calls = %+v", calls)
+	}
+}
+
 func TestCancelCancelsAllAndCommits(t *testing.T) {
 	srv := travelporttest.New(t)
 	srv.HandleFile(http.MethodPost, fromLocator, "testdata/workbench_from_locator.json")
