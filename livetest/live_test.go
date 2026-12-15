@@ -75,6 +75,7 @@ func TestSearchPriceHoldCancel(t *testing.T) {
 	held, err := c.Booking.Hold(ctx, booking.HoldRequest{Offer: priced.Offer, Travelers: []booking.Traveler{{
 		Type: itinerary.Adult, GivenName: "Test", Surname: "Traveler", Gender: booking.Male,
 		BirthDate: time.Date(1986, 11, 11, 0, 0, 0, 0, time.UTC), Email: "test@example.com",
+		Phone: &booking.Phone{CountryCode: "976", Number: "99112233"},
 	}}})
 	if err != nil {
 		t.Fatal(err)
