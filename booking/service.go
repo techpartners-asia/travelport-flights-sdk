@@ -152,7 +152,16 @@ func (s *service) Issue(ctx context.Context, locator string) (*Reservation, erro
 				return nil, err
 			}
 		}
-		return s.commit(ctx, wb.id, newCommit())
+		resp, err := s.send(ctx, wb.id, newCommit())
+		if err != nil {
+			return nil, err
+		}
+		r, err := reservationOf(resp)
+		if err == nil && !r.Ticketed() {
+			// The host can refuse ticketing in a 200 reply (e.g. INVALID ND LINKAGE).
+			return nil, travelport.Rejected(resp, "no ticket was issued")
+		}
+		return r, err
 	})
 }
 
@@ -214,13 +223,17 @@ func (s *service) within(ctx context.Context, id string, steps func() (*Reservat
 }
 
 func (s *service) commit(ctx context.Context, id string, body *dto.ReservationQueryCommitReservation) (*Reservation, error) {
-	resp, err := travelport.Do[dto.ReservationResponseWrapper](ctx, s.client, travelport.Request{
-		Op: "commit", Path: reservationsPath + url.PathEscape(id), Body: body,
-	})
+	resp, err := s.send(ctx, id, body)
 	if err != nil {
 		return nil, err
 	}
 	return reservationOf(resp)
+}
+
+func (s *service) send(ctx context.Context, id string, body *dto.ReservationQueryCommitReservation) (*dto.ReservationResponseWrapper, error) {
+	return travelport.Do[dto.ReservationResponseWrapper](ctx, s.client, travelport.Request{
+		Op: "commit", Path: reservationsPath + url.PathEscape(id), Body: body,
+	})
 }
 
 func reservationOf(resp *dto.ReservationResponseWrapper) (*Reservation, error) {

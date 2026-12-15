@@ -170,6 +170,20 @@ func TestIssuePaysEachOfferAndReadsTickets(t *testing.T) {
 	}
 }
 
+func TestIssueRejectsCommitWithoutTicket(t *testing.T) {
+	srv := travelporttest.New(t)
+	srv.HandleFile(http.MethodPost, fromLocator, "testdata/workbench_from_locator.json")
+	srv.HandleFile(http.MethodPost, "/formofpayment", "testdata/form_of_payment.json")
+	srv.HandleFile(http.MethodPost, "/payments", "testdata/payment.json")
+	srv.HandleFile(http.MethodPost, commitSuffix+locatorWB, "testdata/commit_not_ticketed.json")
+
+	_, err := booking.NewService(srv.Client()).Issue(context.Background(), locator)
+	var ae *apierr.APIError
+	if !errors.Is(err, apierr.ErrRejected) || !errors.As(err, &ae) || !ae.Contains("INVALID ND LINKAGE") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
 func TestCancelCancelsAllAndCommits(t *testing.T) {
 	srv := travelporttest.New(t)
 	srv.HandleFile(http.MethodPost, fromLocator, "testdata/workbench_from_locator.json")
