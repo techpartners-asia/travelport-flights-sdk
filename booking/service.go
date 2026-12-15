@@ -28,6 +28,7 @@ const (
 	workbenchSegment = "/reservationworkbench/"
 	locatorField     = "Locator"
 	formOfPaymentRef = "formOfPayment_1"
+	cashType         = "FormOfPaymentCash"
 )
 
 // HoldRequest asks for an offer to be booked without paying for it.
@@ -151,20 +152,14 @@ func (s *service) Issue(ctx context.Context, locator string) (*Reservation, erro
 		return nil, err
 	}
 	return s.within(ctx, wb.id, func() (*Reservation, error) {
-		fop, err := travelport.Do[dto.FormOfPaymentResponseWrapper](ctx, s.client, travelport.Request{
-			Op: "add form of payment", Path: workbench("air/payment", wb.id, "/formofpayment"),
-			Body: &dto.FormOfPaymentID{Type: "FormOfPaymentCash", Id: formOfPaymentRef, FormOfPaymentRef: formOfPaymentRef},
-		})
+		fop, err := s.cash(ctx, wb)
 		if err != nil {
 			return nil, err
-		}
-		if fop.FormOfPaymentResponse == nil || fop.FormOfPaymentResponse.FormOfPayment == nil {
-			return nil, travelport.Rejected(fop, "form of payment was not added")
 		}
 		for i, o := range wb.offers {
 			if _, err := travelport.Do[dto.PaymentResponseWrapper](ctx, s.client, travelport.Request{
 				Op: "add payment", Path: workbench("air/paymentoffer", wb.id, "/payments"),
-				Body: payment(o, i, fop.FormOfPaymentResponse.FormOfPayment.Identifier),
+				Body: payment(o, i, fop),
 			}); err != nil {
 				return nil, err
 			}
@@ -180,6 +175,29 @@ func (s *service) Issue(ctx context.Context, locator string) (*Reservation, erro
 		}
 		return r, err
 	})
+}
+
+// cash is the cash form of payment to pay with. An issue the host refused leaves
+// its own on the booking, and adding it again is refused as a duplicate.
+func (s *service) cash(ctx context.Context, wb *openWorkbench) (*dto.FormOfPaymentIdentifier, error) {
+	for _, f := range wb.formsOfPayment {
+		if f.Type == cashType && f.Identifier != nil {
+			return &dto.FormOfPaymentIdentifier{Id: f.Id, FormOfPaymentRef: f.FormOfPaymentRef, Identifier: f.Identifier}, nil
+		}
+	}
+	fop, err := travelport.Do[dto.FormOfPaymentResponseWrapper](ctx, s.client, travelport.Request{
+		Op: "add form of payment", Path: workbench("air/payment", wb.id, "/formofpayment"),
+		Body: &dto.FormOfPaymentID{Type: cashType, Id: formOfPaymentRef, FormOfPaymentRef: formOfPaymentRef},
+	})
+	if err != nil {
+		return nil, err
+	}
+	if fop.FormOfPaymentResponse == nil || fop.FormOfPaymentResponse.FormOfPayment == nil {
+		return nil, travelport.Rejected(fop, "form of payment was not added")
+	}
+	return &dto.FormOfPaymentIdentifier{
+		Id: formOfPaymentRef, FormOfPaymentRef: formOfPaymentRef, Identifier: fop.FormOfPaymentResponse.FormOfPayment.Identifier,
+	}, nil
 }
 
 func (s *service) Cancel(ctx context.Context, locator string) (*Reservation, error) {
@@ -199,10 +217,12 @@ func (s *service) Cancel(ctx context.Context, locator string) (*Reservation, err
 	})
 }
 
-// openWorkbench is an open workbench and the offers it holds.
+// openWorkbench is an open workbench, the offers it holds and the forms of
+// payment already on the booking.
 type openWorkbench struct {
-	id     string
-	offers []dto.Offer
+	id             string
+	offers         []dto.Offer
+	formsOfPayment []dto.FormOfPaymentID
 }
 
 func (s *service) open(ctx context.Context, req travelport.Request) (*openWorkbench, error) {
@@ -214,7 +234,7 @@ func (s *service) open(ctx context.Context, req travelport.Request) (*openWorkbe
 		return nil, travelport.Rejected(resp, "no workbench opened")
 	}
 	r := resp.ReservationResponse.Reservation
-	return &openWorkbench{id: r.Identifier.Value, offers: r.Offer}, nil
+	return &openWorkbench{id: r.Identifier.Value, offers: r.Offer, formsOfPayment: r.FormOfPayment}, nil
 }
 
 func (s *service) fromLocator(ctx context.Context, locator string) (*openWorkbench, error) {
@@ -265,14 +285,12 @@ func workbench(service, id, suffix string) string {
 	return "/" + service + workbenchSegment + url.PathEscape(id) + suffix
 }
 
-func payment(o dto.Offer, i int, fop *dto.Identifier) *dto.Payment {
+func payment(o dto.Offer, i int, fop *dto.FormOfPaymentIdentifier) *dto.Payment {
 	p := &dto.Payment{
-		Type: "Payment",
-		Id:   "payment_" + itoa(i+1),
-		FormOfPaymentIdentifier: &dto.FormOfPaymentIdentifier{
-			Id: formOfPaymentRef, FormOfPaymentRef: formOfPaymentRef, Identifier: fop,
-		},
-		OfferIdentifier: []dto.OfferIdentifier{{Id: o.Id, OfferRef: o.Id, Identifier: o.Identifier}},
+		Type:                    "Payment",
+		Id:                      "payment_" + itoa(i+1),
+		FormOfPaymentIdentifier: fop,
+		OfferIdentifier:         []dto.OfferIdentifier{{Id: o.Id, OfferRef: o.Id, Identifier: o.Identifier}},
 	}
 	if o.Price != nil {
 		total := offerTotal(o)
