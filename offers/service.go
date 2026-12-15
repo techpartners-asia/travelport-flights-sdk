@@ -8,6 +8,7 @@ import (
 	"github.com/techpartners-asia/travelport-flights-sdk/internal/mapping"
 	"github.com/techpartners-asia/travelport-flights-sdk/internal/travelport"
 	"github.com/techpartners-asia/travelport-flights-sdk/internal/travelport/dto"
+	"github.com/techpartners-asia/travelport-flights-sdk/itinerary"
 )
 
 // Service searches and prices flights. Obtain one from the SDK client:
@@ -47,7 +48,8 @@ func (s *service) Search(ctx context.Context, query SearchQuery) ([]Offer, error
 	if err != nil {
 		return nil, err
 	}
-	return mapSearch(resp.CatalogProductOfferingsResponse, len(query.Routes), query.Passengers, query.maxOffers()), nil
+	who := itinerary.Itinerary{Passengers: query.Passengers, ChildAges: query.ChildAges}
+	return mapSearch(resp.CatalogProductOfferingsResponse, len(query.Routes), who, query.maxOffers()), nil
 }
 
 func (s *service) Price(ctx context.Context, offer Offer) (*PricedOffer, error) {

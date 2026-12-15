@@ -74,6 +74,15 @@ func (t Traveler) problems(i int) apierr.ValidationErrors {
 	return errs
 }
 
+// ageOn is the age in whole years on day.
+func ageOn(birth, day time.Time) int {
+	age := day.Year() - birth.Year()
+	if day.Month() < birth.Month() || (day.Month() == birth.Month() && day.Day() < birth.Day()) {
+		age--
+	}
+	return age
+}
+
 // count tallies travellers by type, to check them against the offer.
 func count(ts []Traveler) itinerary.Passengers {
 	var p itinerary.Passengers

@@ -32,6 +32,9 @@ type SearchQuery struct {
 	// trip, more for multi-city. Every offer prices all of them together.
 	Routes     []Route
 	Passengers itinerary.Passengers
+	// ChildAges are the children's ages when travel starts, one per child.
+	// Empty searches every child at itinerary.DefaultChildAge.
+	ChildAges []int
 	// Cabin restricts the search to one cabin. Empty searches all.
 	Cabin itinerary.Cabin
 	// ExcludeCarriers are airlines never to offer, as IATA codes.
@@ -54,6 +57,7 @@ func (q SearchQuery) validate() error {
 		}
 	}
 	errs = append(errs, q.Passengers.Problems()...)
+	errs = append(errs, q.Passengers.ChildAgeProblems(q.ChildAges)...)
 	if !q.Cabin.IsValid() {
 		errs = append(errs, apierr.Invalidf("Cabin", "%q is not a Travelport cabin", q.Cabin))
 	}
@@ -77,7 +81,7 @@ func (q SearchQuery) wire() *dto.CatalogProductOfferingsQueryRequest {
 		Type:                       "CatalogProductOfferingsRequestAir",
 		MaxNumberOfUpsellsToReturn: 1,
 		ContentSourceList:          []dto.ContentSourceEnum{"GDS"},
-		PassengerCriteria:          mapping.PassengerCriteria(q.Passengers),
+		PassengerCriteria:          mapping.PassengerCriteria(q.Passengers, q.ChildAges),
 		CustomResponseModifiersAir: &dto.CustomResponseModifiersAir{
 			Type:                 "CustomResponseModifiersAir",
 			SearchRepresentation: "Journey",

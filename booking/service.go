@@ -18,6 +18,7 @@ import (
 	"github.com/techpartners-asia/travelport-flights-sdk/internal/mapping"
 	"github.com/techpartners-asia/travelport-flights-sdk/internal/travelport"
 	"github.com/techpartners-asia/travelport-flights-sdk/internal/travelport/dto"
+	"github.com/techpartners-asia/travelport-flights-sdk/itinerary"
 	"github.com/techpartners-asia/travelport-flights-sdk/offers"
 )
 
@@ -33,7 +34,9 @@ const (
 type HoldRequest struct {
 	// Offer is what to book, normally the Offer of a PricedOffer.
 	Offer offers.Offer
-	// Travelers must match the offer's passenger counts by type.
+	// Travelers must match the offer's passenger counts by type. Children are
+	// booked at the fare for their BirthDate, so price the offer with the same
+	// ChildAges first or the total may differ.
 	Travelers []Traveler
 	// TicketBy, when set, asks Travelport to queue the booking for ticketing
 	// by this time.
@@ -54,7 +57,19 @@ func (r HoldRequest) validate() error {
 	if count(r.Travelers) != r.Offer.Passengers {
 		errs = errs.Append("Travelers", "must match the offer's passenger counts by type")
 	}
+	errs = append(errs, r.Offer.Passengers.ChildAgeProblems(r.childAges())...)
 	return errs.OrNil()
+}
+
+// childAges are the children's ages on the day travel starts.
+func (r HoldRequest) childAges() []int {
+	var ages []int
+	for _, t := range r.Travelers {
+		if t.Type == itinerary.Child && !t.BirthDate.IsZero() && len(r.Offer.Legs) > 0 {
+			ages = append(ages, ageOn(t.BirthDate, r.Offer.Legs[0].Departure()))
+		}
+	}
+	return ages
 }
 
 // Service books and manages reservations. Obtain one from the SDK client.
@@ -90,6 +105,8 @@ func (s *service) Hold(ctx context.Context, req HoldRequest) (*Reservation, erro
 	if err != nil {
 		return nil, err
 	}
+	booked := req.Offer.Itinerary
+	booked.ChildAges = req.childAges()
 	return s.within(ctx, wb.id, func() (*Reservation, error) {
 		for i, t := range req.Travelers {
 			if _, err := travelport.Do[dto.TravelerResponseWrapper](ctx, s.client, travelport.Request{
@@ -99,7 +116,7 @@ func (s *service) Hold(ctx context.Context, req HoldRequest) (*Reservation, erro
 			}
 		}
 		added, err := travelport.Do[dto.OfferListResponseWrapper](ctx, s.client, travelport.Request{
-			Op: "add offer", Path: workbench("air/book/airoffer", wb.id, "/offers/buildfromproducts"), Body: mapping.ProductsQuery(req.Offer.Itinerary),
+			Op: "add offer", Path: workbench("air/book/airoffer", wb.id, "/offers/buildfromproducts"), Body: mapping.ProductsQuery(booked),
 		})
 		if err != nil {
 			return nil, err

@@ -99,8 +99,19 @@ type Penalty struct {
 	Amount *money.Money
 	// Percent is a share of the fare, when the rule states one.
 	Percent float64
-	// When are Travelport's timing qualifiers, e.g. "Before Departure".
+	// When are Travelport's timing qualifiers, e.g. "BeforeDeparture".
 	When []string
+}
+
+// onlyAfterDeparture reports a rule that says nothing about a passenger who
+// cancels in time. A rule without qualifiers applies always.
+func (p Penalty) onlyAfterDeparture() bool {
+	for _, w := range p.When {
+		if w != "AfterDeparture" && w != "NoShow" {
+			return false
+		}
+	}
+	return len(p.When) > 0
 }
 
 // Baggage is one bag allowance.
@@ -117,9 +128,9 @@ type Baggage struct {
 	Segments []int
 }
 
-// RefundFor summarises Penalties for one passenger type: non-refundable when any
-// cancel rule forbids it or takes the whole fare, refundable when a rule
-// permits it, unknown otherwise.
+// RefundFor summarises Penalties for one passenger type cancelling before
+// departure: non-refundable when any cancel rule forbids it or takes the whole
+// fare, refundable when a rule permits it, unknown otherwise.
 func (p PricedOffer) RefundFor(t itinerary.PassengerType) Refundability {
 	verdict := RefundUnknown
 	for _, set := range p.Penalties {
@@ -127,6 +138,9 @@ func (p PricedOffer) RefundFor(t itinerary.PassengerType) Refundability {
 			continue
 		}
 		for _, c := range set.Cancel {
+			if c.onlyAfterDeparture() {
+				continue
+			}
 			if !c.Permitted || c.Percent >= 100 {
 				return NonRefundable
 			}

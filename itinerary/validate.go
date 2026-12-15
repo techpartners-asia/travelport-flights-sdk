@@ -6,6 +6,10 @@ import "github.com/techpartners-asia/travelport-flights-sdk/apierr"
 // lap excluded.
 const maxSeated = 9
 
+// maxChildAge only catches mistakes: from about 12, varying by airline,
+// Travelport answers with the adult fare.
+const maxChildAge = 17
+
 // Validate reports every problem with the counts.
 func (p Passengers) Validate() error { return p.Problems().OrNil() }
 
@@ -27,10 +31,25 @@ func (p Passengers) Problems() apierr.ValidationErrors {
 	return errs
 }
 
+// ChildAgeProblems lists every problem with the children's ages, which may be
+// left out altogether.
+func (p Passengers) ChildAgeProblems(ages []int) apierr.ValidationErrors {
+	var errs apierr.ValidationErrors
+	if len(ages) > 0 && len(ages) != p.Children {
+		errs = append(errs, apierr.Invalidf("ChildAges", "has %d ages for %d children", len(ages), p.Children))
+	}
+	for _, age := range ages {
+		if age < 1 || age > maxChildAge {
+			errs = append(errs, apierr.Invalidf("ChildAges", "%d is not between 1 and %d", age, maxChildAge))
+		}
+	}
+	return errs
+}
+
 // Validate checks the itinerary has what Travelport needs to price or book it
 // again: travellers, and every segment's flight and booking class.
 func (it Itinerary) Validate() error {
-	errs := it.Passengers.Problems()
+	errs := append(it.Passengers.Problems(), it.Passengers.ChildAgeProblems(it.ChildAges)...)
 	if len(it.Legs) == 0 {
 		errs = errs.Append("Legs", "needs at least one leg")
 	}

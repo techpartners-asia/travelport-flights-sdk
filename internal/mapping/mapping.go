@@ -5,6 +5,7 @@ package mapping
 
 import (
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -20,14 +21,30 @@ const (
 	timeLayout = "15:04:05"
 )
 
-// PassengerCriteria lists the passenger types with a non-zero count.
-func PassengerCriteria(p itinerary.Passengers) []dto.PassengerCriteria {
+// PassengerCriteria lists the passenger types with a non-zero count, children
+// once per age. Without childAges every child is itinerary.DefaultChildAge.
+func PassengerCriteria(p itinerary.Passengers, childAges []int) []dto.PassengerCriteria {
 	var out []dto.PassengerCriteria
-	for _, t := range []itinerary.PassengerType{itinerary.Adult, itinerary.Child, itinerary.Infant} {
-		if n := p.Of(t); n > 0 {
-			out = append(out, dto.PassengerCriteria{Type: "PassengerCriteria", Number: n, PassengerTypeCode: string(t)})
+	add := func(t itinerary.PassengerType, n, age int) {
+		if n > 0 {
+			out = append(out, dto.PassengerCriteria{Type: "PassengerCriteria", Number: n, Age: age, PassengerTypeCode: string(t)})
 		}
 	}
+	add(itinerary.Adult, p.Adults, 0)
+	if len(childAges) == 0 {
+		add(itinerary.Child, p.Children, itinerary.DefaultChildAge)
+	}
+	ages := slices.Clone(childAges)
+	slices.Sort(ages)
+	for i := 0; i < len(ages); {
+		n := 1
+		for i+n < len(ages) && ages[i+n] == ages[i] {
+			n++
+		}
+		add(itinerary.Child, n, ages[i])
+		i += n
+	}
+	add(itinerary.Infant, p.Infants, 0)
 	return out
 }
 
@@ -48,7 +65,7 @@ func ProductsQuery(it itinerary.Itinerary) *dto.OfferQueryBuildFromProducts {
 		Type: "OfferQueryBuildFromProducts",
 		BuildFromProductsRequest: &dto.BuildFromProductsRequest{
 			Type:               "BuildFromProductsRequestAir",
-			PassengerCriteria:  PassengerCriteria(it.Passengers),
+			PassengerCriteria:  PassengerCriteria(it.Passengers, it.ChildAges),
 			ProductCriteriaAir: legs,
 		},
 		ValidateInventoryInd: &validate,

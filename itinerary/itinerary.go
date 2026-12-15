@@ -45,6 +45,10 @@ type Passengers struct {
 	Infants  int
 }
 
+// DefaultChildAge stands in for a child whose age is not given. Travelport
+// prices a child sent without an age at the adult fare.
+const DefaultChildAge = 8
+
 // Total is everyone, infants included.
 func (p Passengers) Total() int { return p.Adults + p.Children + p.Infants }
 
@@ -65,6 +69,9 @@ func (p Passengers) Of(t PassengerType) int {
 // and a reservation holds.
 type Itinerary struct {
 	Passengers Passengers
+	// ChildAges are the children's ages when travel starts, one per child.
+	// Empty prices every child at DefaultChildAge.
+	ChildAges []int
 	// Legs are the journey's directional parts: one for one-way, two for a
 	// round trip, one per city pair for multi-city.
 	Legs []Leg
